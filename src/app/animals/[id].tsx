@@ -38,6 +38,13 @@ export default function AnimalProfileScreen() {
             </Pressable>
           </Link>
         ) : null}
+        {id ? (
+          <Link href={`/animals/${id}/vaccinations` as never} asChild>
+            <Pressable style={styles.button}>
+              <Text style={styles.buttonText}>{t('vaccination.historyTitle')}</Text>
+            </Pressable>
+          </Link>
+        ) : null}
       </ScrollView>
     </SafeAreaView>
   );

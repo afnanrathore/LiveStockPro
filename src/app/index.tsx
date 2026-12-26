@@ -59,6 +59,16 @@ export default function HomeScreen() {
             <Text style={styles.buttonText}>{t('nav.pregnancies')}</Text>
           </Pressable>
         </Link>
+        <Link href={'/vaccinations' as never} asChild>
+          <Pressable style={styles.button}>
+            <Text style={styles.buttonText}>{t('nav.vaccinations')}</Text>
+          </Pressable>
+        </Link>
+        <Link href={'/health' as never} asChild>
+          <Pressable style={styles.button}>
+            <Text style={styles.buttonText}>{t('nav.healthRecords')}</Text>
+          </Pressable>
+        </Link>
         <Link href={'/animals' as never} asChild>
           <Pressable style={styles.button}>
             <Text style={styles.buttonText}>{t('nav.animals')}</Text>
