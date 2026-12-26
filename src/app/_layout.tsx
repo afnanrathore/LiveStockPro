@@ -108,6 +108,8 @@ export default function RootLayout() {
         <Stack.Screen name="reminders/[id]" options={{ title: t('reminders.detailsTitle') }} />
         <Stack.Screen name="notifications/index" options={{ title: t('reminders.notificationsTitle') }} />
         <Stack.Screen name="notifications/preferences" options={{ title: t('reminders.preferencesTitle') }} />
+        <Stack.Screen name="reports/index" options={{ title: t('reports.title') }} />
+        <Stack.Screen name="reports/[category]" options={{ title: t('reports.title') }} />
       </Stack>
     </AppProviders>
   );

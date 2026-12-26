@@ -29,6 +29,7 @@ const LINKS = [
   ['/feed', 'nav.feedDashboard'],
   ['/milk', 'nav.milkDashboard'],
   ['/reminders', 'nav.reminderDashboard'],
+  ['/reports', 'nav.reports'],
   ['/notifications', 'nav.notifications'],
   ['/profile', 'nav.profile'],
   ['/settings', 'nav.settings'],
