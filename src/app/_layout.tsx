@@ -1,18 +1,39 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
+import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
-import { useColorScheme } from 'react-native';
+import { StatusBar } from 'expo-status-bar';
+import { useEffect } from 'react';
+import { I18nManager } from 'react-native';
 
-import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import AppTabs from '@/components/app-tabs';
+import { openLocalDatabase } from '@/lib/sqlite';
+import { AppProviders } from '@/providers/AppProviders';
+import { useLocaleStore } from '@/stores/locale-store';
 
 SplashScreen.preventAutoHideAsync();
 
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
+export default function RootLayout() {
+  const direction = useLocaleStore((state) => state.direction);
+  const t = useLocaleStore((state) => state.t);
+
+  useEffect(() => {
+    void openLocalDatabase().finally(() => {
+      void SplashScreen.hideAsync();
+    });
+  }, []);
+
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <AnimatedSplashOverlay />
-      <AppTabs />
-    </ThemeProvider>
+    <AppProviders>
+      <StatusBar style="auto" />
+      <Stack
+        screenOptions={{
+          headerTitleAlign: 'center',
+          contentStyle: { backgroundColor: '#f8fafc' },
+          animation:
+            I18nManager.isRTL || direction === 'rtl' ? 'slide_from_left' : 'slide_from_right',
+        }}
+      >
+        <Stack.Screen name="index" options={{ title: t('nav.home') }} />
+        <Stack.Screen name="settings" options={{ title: t('nav.settings') }} />
+      </Stack>
+    </AppProviders>
   );
 }
