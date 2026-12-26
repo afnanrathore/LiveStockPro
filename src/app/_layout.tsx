@@ -67,6 +67,12 @@ export default function RootLayout() {
         <Stack.Screen name="calving/new" options={{ title: t('calving.createTitle') }} />
         <Stack.Screen name="calving/[id]" options={{ title: t('calving.detailsTitle') }} />
         <Stack.Screen name="animals/[id]/breeding" options={{ title: t('breeding.historyTitle') }} />
+        <Stack.Screen name="milk/index" options={{ title: t('nav.milkDashboard') }} />
+        <Stack.Screen name="milk/production" options={{ title: t('nav.milkProduction') }} />
+        <Stack.Screen name="milk/collections" options={{ title: t('nav.milkCollections') }} />
+        <Stack.Screen name="milk/storage" options={{ title: t('nav.milkStorage') }} />
+        <Stack.Screen name="milk/quality" options={{ title: t('nav.milkQuality') }} />
+        <Stack.Screen name="animals/[id]/milk" options={{ title: t('milk.historyTitle') }} />
       </Stack>
     </AppProviders>
   );

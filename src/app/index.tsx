@@ -84,6 +84,11 @@ export default function HomeScreen() {
             <Text style={styles.buttonText}>{t('nav.feedDashboard')}</Text>
           </Pressable>
         </Link>
+        <Link href={'/milk' as never} asChild>
+          <Pressable style={styles.button}>
+            <Text style={styles.buttonText}>{t('nav.milkDashboard')}</Text>
+          </Pressable>
+        </Link>
         <Link href={'/animals' as never} asChild>
           <Pressable style={styles.button}>
             <Text style={styles.buttonText}>{t('nav.animals')}</Text>

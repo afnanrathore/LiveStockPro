@@ -1,0 +1,41 @@
+import { useQuery } from '@tanstack/react-query';
+import { useLocalSearchParams } from 'expo-router';
+import { ScrollView, StyleSheet, Text } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+import type { AnimalMilkSummary } from '@livestockpro/shared-types';
+
+import { apiClient } from '@/lib/api';
+import { useLocaleStore } from '@/stores/locale-store';
+
+export default function AnimalMilkHistoryScreen() {
+  const t = useLocaleStore((state) => state.t);
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const query = useQuery({
+    queryKey: ['mobile-animal-milk', id],
+    enabled: Boolean(id),
+    queryFn: () => apiClient.get<AnimalMilkSummary>(`/api/v1/animals/${id}/milk-history`),
+  });
+
+  return (
+    <SafeAreaView style={styles.safeArea}>
+      <ScrollView contentContainerStyle={styles.content}>
+        <Text style={styles.title}>{t('milk.historyTitle')}</Text>
+        <Text>
+          {t('milk.lactation')}: {query.data?.activeLactation?.status ?? '—'}
+        </Text>
+        {query.data?.history.map((item) => (
+          <Text key={item.id}>
+            {item.quantity} {item.unit}
+          </Text>
+        ))}
+      </ScrollView>
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  safeArea: { flex: 1, backgroundColor: '#f8fafc' },
+  content: { padding: 20, gap: 12 },
+  title: { fontSize: 28, fontWeight: '700' },
+});
