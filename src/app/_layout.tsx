@@ -54,6 +54,12 @@ export default function RootLayout() {
         <Stack.Screen name="health/visit" options={{ title: t('nav.clinicalVisit') }} />
         <Stack.Screen name="health/treatment" options={{ title: t('nav.treatmentRecord') }} />
         <Stack.Screen name="health/follow-ups" options={{ title: t('nav.followUps') }} />
+        <Stack.Screen name="feed/index" options={{ title: t('nav.feedDashboard') }} />
+        <Stack.Screen name="feed/catalog" options={{ title: t('nav.feedCatalog') }} />
+        <Stack.Screen name="feed/receive" options={{ title: t('nav.feedReceive') }} />
+        <Stack.Screen name="feed/feeding" options={{ title: t('nav.feedingRecords') }} />
+        <Stack.Screen name="feed/plans" options={{ title: t('nav.feedPlans') }} />
+        <Stack.Screen name="animals/[id]/feeding" options={{ title: t('feed.historyTitle') }} />
       </Stack>
     </AppProviders>
   );
