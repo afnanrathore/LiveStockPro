@@ -1,0 +1,76 @@
+import { heatObservationCreateSchema } from '@livestockpro/validation';
+import { useQuery } from '@tanstack/react-query';
+import { useState } from 'react';
+import { Pressable, ScrollView, StyleSheet, Text, TextInput } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+import type { Animal, HeatObservation } from '@livestockpro/shared-types';
+
+import { apiClient } from '@/lib/api';
+import { useLocaleStore } from '@/stores/locale-store';
+import { useSessionStore } from '@/stores/session-store';
+
+export default function HeatObservationScreen() {
+  const t = useLocaleStore((state) => state.t);
+  const farmId = useSessionStore((state) => state.activeFarmId);
+  const [observedAt, setObservedAt] = useState('');
+  const [error, setError] = useState<string | null>(null);
+  const animals = useQuery({
+    queryKey: ['mobile-breeding-animals', farmId],
+    enabled: Boolean(farmId),
+    queryFn: () => apiClient.get<{ items: Animal[] }>(`/api/v1/animals?farmId=${farmId}&pageSize=50`),
+  });
+  const query = useQuery({
+    queryKey: ['mobile-heat', farmId],
+    enabled: Boolean(farmId),
+    queryFn: () => apiClient.get<{ items: HeatObservation[] }>(`/api/v1/heat-observations?farmId=${farmId}&pageSize=25`),
+  });
+
+  return (
+    <SafeAreaView style={styles.safeArea}>
+      <ScrollView contentContainerStyle={styles.content}>
+        <Text style={styles.title}>{t('breeding.heatTitle')}</Text>
+        <Text>{t('breeding.estimateNotice')}</Text>
+        <TextInput value={observedAt} onChangeText={setObservedAt} placeholder="YYYY-MM-DD" style={styles.input} />
+        {error ? <Text style={styles.error}>{error}</Text> : null}
+        <Pressable
+          style={styles.button}
+          onPress={() => {
+            const animal = animals.data?.items.find((item) => item.sex === 'FEMALE');
+            const parsed = heatObservationCreateSchema.safeParse({
+              farmId: farmId ?? undefined,
+              animalId: animal?.id,
+              observedAt,
+              idempotencyKey: `mobile-heat-${Date.now()}`,
+            });
+            if (!parsed.success) {
+              setError(t('breeding.validationFailed'));
+              return;
+            }
+            void apiClient
+              .post('/api/v1/heat-observations', parsed.data)
+              .then(() => query.refetch())
+              .catch(() => setError(t('errors.generic')));
+          }}
+        >
+          <Text style={styles.buttonText}>{t('breeding.save')}</Text>
+        </Pressable>
+        {query.data?.items.map((item) => (
+          <Text key={item.id}>
+            {item.observedAt.slice(0, 10)} · {item.estimatedNextHeatDate ?? '—'}
+          </Text>
+        ))}
+      </ScrollView>
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  safeArea: { flex: 1, backgroundColor: '#f8fafc' },
+  content: { padding: 20, gap: 12 },
+  title: { fontSize: 28, fontWeight: '700' },
+  input: { borderWidth: 1, borderColor: '#cbd5e1', borderRadius: 12, padding: 12, backgroundColor: '#ffffff' },
+  button: { backgroundColor: '#14532d', borderRadius: 12, paddingVertical: 12, alignItems: 'center' },
+  buttonText: { color: '#ffffff', fontWeight: '600' },
+  error: { color: '#b91c1c' },
+});
