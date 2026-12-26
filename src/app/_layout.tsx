@@ -5,6 +5,7 @@ import { useEffect } from 'react';
 import { I18nManager } from 'react-native';
 
 import { SessionBootstrap } from '@/components/session-bootstrap';
+import { SyncStatus } from '@/components/sync-status';
 import { refreshAccessToken } from '@/lib/api';
 import { openLocalDatabase } from '@/lib/sqlite';
 import { AppProviders } from '@/providers/AppProviders';
@@ -28,6 +29,7 @@ export default function RootLayout() {
   return (
     <AppProviders>
       <SessionBootstrap />
+      <SyncStatus />
       <StatusBar style="auto" />
       <Stack
         screenOptions={{

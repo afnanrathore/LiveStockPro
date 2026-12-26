@@ -7,12 +7,15 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import type { Animal, HeatObservation } from '@livestockpro/shared-types';
 
 import { apiClient } from '@/lib/api';
+import { createLocalId, submitFarmWrite } from '@/lib/submit';
 import { useLocaleStore } from '@/stores/locale-store';
 import { useSessionStore } from '@/stores/session-store';
 
 export default function HeatObservationScreen() {
   const t = useLocaleStore((state) => state.t);
   const farmId = useSessionStore((state) => state.activeFarmId);
+  const tenantId = useSessionStore((state) => state.tenantId);
+  const userId = useSessionStore((state) => state.userId);
   const [observedAt, setObservedAt] = useState('');
   const [error, setError] = useState<string | null>(null);
   const animals = useQuery({
@@ -47,9 +50,24 @@ export default function HeatObservationScreen() {
               setError(t('breeding.validationFailed'));
               return;
             }
-            void apiClient
-              .post('/api/v1/heat-observations', parsed.data)
-              .then(() => query.refetch())
+            const entityId = createLocalId();
+            void submitFarmWrite({
+              userId: userId ?? 'anonymous',
+              tenantId: tenantId ?? '',
+              farmId: farmId ?? '',
+              entityType: 'heat_observation',
+              entityId,
+              operationType: 'CREATE',
+              payload: { ...parsed.data, id: entityId, animalId: parsed.data.animalId },
+              online: () => apiClient.post('/api/v1/heat-observations', { ...parsed.data, id: entityId }),
+            })
+              .then((submitted) => {
+                if (submitted.status === 'LOCAL') {
+                  setError(t('sync.savedLocally'));
+                  return;
+                }
+                void query.refetch();
+              })
               .catch(() => setError(t('errors.generic')));
           }}
         >

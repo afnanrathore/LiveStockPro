@@ -33,7 +33,7 @@ export async function refreshAccessToken(): Promise<string | null> {
         data?: {
           accessToken: string;
           refreshToken?: string;
-          user?: { activeFarmId: string | null };
+          user?: { id: string; activeFarmId: string | null };
         };
       };
       if (!payload.success || !payload.data?.accessToken) {
@@ -46,10 +46,15 @@ export async function refreshAccessToken(): Promise<string | null> {
       }
       useSessionStore.getState().setSession({
         accessToken: payload.data.accessToken,
+        userId: payload.data.user?.id ?? useSessionStore.getState().userId,
         activeFarmId: payload.data.user?.activeFarmId ?? useSessionStore.getState().activeFarmId,
         tenantId: useSessionStore.getState().tenantId,
         permissions: useSessionStore.getState().permissions,
       });
+      if (payload.data.user?.id) {
+        const { setActiveLocalUser } = await import('@/lib/sqlite');
+        await setActiveLocalUser(payload.data.user.id);
+      }
       return payload.data.accessToken;
     })().finally(() => {
       refreshPromise = null;

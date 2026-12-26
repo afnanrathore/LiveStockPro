@@ -2,12 +2,14 @@ import { create } from 'zustand';
 
 interface SessionState {
   accessToken: string | null;
+  userId: string | null;
   activeFarmId: string | null;
   tenantId: string | null;
   permissions: string[];
   hydrated: boolean;
   setSession: (input: {
     accessToken: string;
+    userId?: string | null;
     activeFarmId?: string | null;
     tenantId?: string | null;
     permissions?: string[];
@@ -21,6 +23,7 @@ interface SessionState {
 
 export const useSessionStore = create<SessionState>((set) => ({
   accessToken: null,
+  userId: null,
   activeFarmId: null,
   tenantId: null,
   permissions: [],
@@ -28,6 +31,7 @@ export const useSessionStore = create<SessionState>((set) => ({
   setSession: (input) =>
     set({
       accessToken: input.accessToken,
+      userId: input.userId ?? null,
       activeFarmId: input.activeFarmId ?? null,
       tenantId: input.tenantId ?? null,
       permissions: input.permissions ?? [],
@@ -39,6 +43,7 @@ export const useSessionStore = create<SessionState>((set) => ({
   clear: () =>
     set({
       accessToken: null,
+      userId: null,
       activeFarmId: null,
       tenantId: null,
       permissions: [],

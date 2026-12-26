@@ -1,11 +1,13 @@
 import { useQuery } from '@tanstack/react-query';
 import { Link, router } from 'expo-router';
-import { Pressable } from 'react-native';
+import { Alert, Pressable } from 'react-native';
 
 import { Body, Card, EmptyState, LoadingState, PrimaryButton, Screen, Title } from '@/components/ui';
 import { apiClient } from '@/lib/api';
+import { resolveLogoutDecision } from '@/lib/logout';
 import { farmQueryKey, invalidateFarmQueries } from '@/lib/query-client';
 import { clearRefreshToken } from '@/lib/secure-tokens';
+import { countPendingOperations, isolateAccountOnLogout } from '@/lib/sqlite';
 import { useLocaleStore } from '@/stores/locale-store';
 import { useSessionStore } from '@/stores/session-store';
 
@@ -55,6 +57,7 @@ export default function FarmScreen() {
             void apiClient.post('/api/v1/me/active-farm', { farmId: farm.id }).then(() => {
               setFarmContext({ activeFarmId: farm.id, tenantId: farm.tenantId });
               invalidateFarmQueries();
+              router.replace('/' as never);
             });
           }}
         >
@@ -78,12 +81,29 @@ export default function FarmScreen() {
       <PrimaryButton
         label={t('nav.logout')}
         onPress={() => {
-          void apiClient.post('/api/v1/auth/logout', {}).finally(async () => {
+          void (async () => {
+            const userId = useSessionStore.getState().userId;
+            const pending = await countPendingOperations(userId ?? undefined);
+            const decision = await resolveLogoutDecision({
+              pendingCount: pending,
+              confirm: () =>
+                new Promise<boolean>((resolve) => {
+                  Alert.alert(t('sync.logoutTitle'), t('sync.logoutPending'), [
+                    { text: t('sync.logoutCancel'), style: 'cancel', onPress: () => resolve(false) },
+                    { text: t('sync.logoutProceed'), style: 'destructive', onPress: () => resolve(true) },
+                  ]);
+                }),
+            });
+            if (decision === 'cancel') {
+              return;
+            }
+            await apiClient.post('/api/v1/auth/logout', {});
             await clearRefreshToken();
+            await isolateAccountOnLogout();
             clear();
             invalidateFarmQueries();
             router.replace('/login' as never);
-          });
+          })();
         }}
       />
     </Screen>

@@ -8,12 +8,15 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import type { Animal, Species } from '@livestockpro/shared-types';
 
 import { apiClient } from '@/lib/api';
+import { submitFarmWrite } from '@/lib/submit';
 import { useLocaleStore } from '@/stores/locale-store';
 import { useSessionStore } from '@/stores/session-store';
 
 export default function RegisterAnimalScreen() {
   const t = useLocaleStore((state) => state.t);
   const farmId = useSessionStore((state) => state.activeFarmId);
+  const tenantId = useSessionStore((state) => state.tenantId);
+  const userId = useSessionStore((state) => state.userId);
   const [identificationNumber, setIdentificationNumber] = useState('');
   const [name, setName] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -49,9 +52,24 @@ export default function RegisterAnimalScreen() {
               setError(t('animals.validationFailed'));
               return;
             }
-            void apiClient
-              .post<Animal>('/api/v1/animals', parsed.data)
-              .then((animal) => router.replace(`/animals/${animal.id}` as never))
+            const entityId = globalThis.crypto?.randomUUID?.() ?? `00000000-0000-4000-8000-${Date.now().toString().padStart(12, '0')}`;
+            void submitFarmWrite({
+              userId: userId ?? 'anonymous',
+              tenantId: tenantId ?? '',
+              farmId: farmId ?? '',
+              entityType: 'animal',
+              entityId,
+              operationType: 'CREATE',
+              payload: { ...parsed.data, id: entityId },
+              online: () => apiClient.post<Animal>('/api/v1/animals', { ...parsed.data, id: entityId }),
+            })
+              .then((submitted) => {
+                if (submitted.status === 'LOCAL') {
+                  setError(t('sync.savedLocally'));
+                  return;
+                }
+                router.replace(`/animals/${entityId}` as never);
+              })
               .catch(() => setError(t('errors.generic')));
           }}
         >

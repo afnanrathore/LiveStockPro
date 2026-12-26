@@ -6,12 +6,15 @@ import type { Reminder } from '@livestockpro/shared-types';
 
 import { ErrorState, Field, PrimaryButton, Screen, Title } from '@/components/ui';
 import { apiClient } from '@/lib/api';
+import { submitFarmWrite } from '@/lib/submit';
 import { useLocaleStore } from '@/stores/locale-store';
 import { useSessionStore } from '@/stores/session-store';
 
 export default function ReminderCreateScreen() {
   const t = useLocaleStore((state) => state.t);
   const farmId = useSessionStore((state) => state.activeFarmId);
+  const tenantId = useSessionStore((state) => state.tenantId);
+  const userId = useSessionStore((state) => state.userId);
   const [title, setTitle] = useState('');
   const [dueAt, setDueAt] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -38,9 +41,24 @@ export default function ReminderCreateScreen() {
             return;
           }
           setSubmitting(true);
-          void apiClient
-            .post<Reminder>('/api/v1/reminders', parsed.data)
-            .then((reminder) => router.replace(`/reminders/${reminder.id}` as never))
+          const entityId = globalThis.crypto?.randomUUID?.() ?? `00000000-0000-4000-8000-${Date.now().toString().padStart(12, '0')}`;
+          void submitFarmWrite({
+            userId: userId ?? 'anonymous',
+            tenantId: tenantId ?? '',
+            farmId: farmId ?? '',
+            entityType: 'reminder',
+            entityId,
+            operationType: 'CREATE',
+            payload: { ...parsed.data, id: entityId },
+            online: () => apiClient.post<Reminder>('/api/v1/reminders', { ...parsed.data, id: entityId }),
+          })
+            .then((submitted) => {
+              if (submitted.status === 'LOCAL') {
+                setError(t('sync.savedLocally'));
+                return;
+              }
+              router.replace(`/reminders/${entityId}` as never);
+            })
             .catch(() => setError(t('errors.generic')))
             .finally(() => setSubmitting(false));
         }}

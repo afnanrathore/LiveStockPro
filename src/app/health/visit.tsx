@@ -8,12 +8,15 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import type { Animal, HealthRecord } from '@livestockpro/shared-types';
 
 import { apiClient } from '@/lib/api';
+import { createLocalId, submitFarmWrite } from '@/lib/submit';
 import { useLocaleStore } from '@/stores/locale-store';
 import { useSessionStore } from '@/stores/session-store';
 
 export default function ClinicalVisitScreen() {
   const t = useLocaleStore((state) => state.t);
   const farmId = useSessionStore((state) => state.activeFarmId);
+  const tenantId = useSessionStore((state) => state.tenantId);
+  const userId = useSessionStore((state) => state.userId);
   const [animalId, setAnimalId] = useState('');
   const [visitDate, setVisitDate] = useState('');
   const [clinician, setClinician] = useState('');
@@ -60,10 +63,31 @@ export default function ClinicalVisitScreen() {
               setError(t('animalHealth.validationFailed'));
               return;
             }
-            void apiClient
-              .post<HealthRecord>(`/api/v1/animals/${resolvedAnimalId}/health-records`, record.data)
-              .then((created) => apiClient.post(`/api/v1/health-records/${created.id}/clinical-visits`, visit.data))
-              .then(() => router.replace('/health' as never))
+            const entityId = createLocalId();
+            void submitFarmWrite({
+              userId: userId ?? 'anonymous',
+              tenantId: tenantId ?? '',
+              farmId: farmId ?? '',
+              entityType: 'health_record',
+              entityId,
+              operationType: 'CREATE',
+              payload: { ...record.data, id: entityId, animalId: resolvedAnimalId, clinicalVisit: visit.data },
+              online: async () => {
+                const created = await apiClient.post<HealthRecord>(`/api/v1/animals/${resolvedAnimalId}/health-records`, {
+                  ...record.data,
+                  id: entityId,
+                });
+                await apiClient.post(`/api/v1/health-records/${created.id}/clinical-visits`, visit.data);
+                return created;
+              },
+            })
+              .then((submitted) => {
+                if (submitted.status === 'LOCAL') {
+                  setError(t('sync.savedLocally'));
+                  return;
+                }
+                router.replace('/health' as never);
+              })
               .catch(() => setError(t('errors.generic')));
           }}
         >

@@ -7,12 +7,15 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import type { Animal, BreedingEventRecord } from '@livestockpro/shared-types';
 
 import { apiClient } from '@/lib/api';
+import { createLocalId, submitFarmWrite } from '@/lib/submit';
 import { useLocaleStore } from '@/stores/locale-store';
 import { useSessionStore } from '@/stores/session-store';
 
 export default function BreedingEventsScreen() {
   const t = useLocaleStore((state) => state.t);
   const farmId = useSessionStore((state) => state.activeFarmId);
+  const tenantId = useSessionStore((state) => state.tenantId);
+  const userId = useSessionStore((state) => state.userId);
   const [breedingDate, setBreedingDate] = useState('');
   const [error, setError] = useState<string | null>(null);
   const animals = useQuery({
@@ -49,9 +52,24 @@ export default function BreedingEventsScreen() {
               setError(t('breeding.validationFailed'));
               return;
             }
-            void apiClient
-              .post('/api/v1/breeding-events', parsed.data)
-              .then(() => query.refetch())
+            const entityId = createLocalId();
+            void submitFarmWrite({
+              userId: userId ?? 'anonymous',
+              tenantId: tenantId ?? '',
+              farmId: farmId ?? '',
+              entityType: 'breeding_event',
+              entityId,
+              operationType: 'CREATE',
+              payload: { ...parsed.data, id: entityId, animalId: parsed.data.animalId },
+              online: () => apiClient.post('/api/v1/breeding-events', { ...parsed.data, id: entityId }),
+            })
+              .then((submitted) => {
+                if (submitted.status === 'LOCAL') {
+                  setError(t('sync.savedLocally'));
+                  return;
+                }
+                void query.refetch();
+              })
               .catch(() => setError(t('errors.generic')));
           }}
         >

@@ -8,12 +8,15 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import type { Animal, Vaccine } from '@livestockpro/shared-types';
 
 import { apiClient } from '@/lib/api';
+import { createLocalId, submitFarmWrite } from '@/lib/submit';
 import { useLocaleStore } from '@/stores/locale-store';
 import { useSessionStore } from '@/stores/session-store';
 
 export default function PlanVaccinationScreen() {
   const t = useLocaleStore((state) => state.t);
   const farmId = useSessionStore((state) => state.activeFarmId);
+  const tenantId = useSessionStore((state) => state.tenantId);
+  const userId = useSessionStore((state) => state.userId);
   const [animalId, setAnimalId] = useState('');
   const [vaccineId, setVaccineId] = useState('');
   const [plannedDate, setPlannedDate] = useState('');
@@ -61,9 +64,24 @@ export default function PlanVaccinationScreen() {
               setError(t('vaccination.validationFailed'));
               return;
             }
-            void apiClient
-              .post('/api/v1/vaccination-plans', parsed.data)
-              .then(() => router.replace('/vaccinations' as never))
+            const entityId = createLocalId();
+            void submitFarmWrite({
+              userId: userId ?? 'anonymous',
+              tenantId: tenantId ?? '',
+              farmId: farmId ?? '',
+              entityType: 'vaccination_plan',
+              entityId,
+              operationType: 'CREATE',
+              payload: { ...parsed.data, id: entityId, animalId: parsed.data.animalId },
+              online: () => apiClient.post('/api/v1/vaccination-plans', { ...parsed.data, id: entityId }),
+            })
+              .then((submitted) => {
+                if (submitted.status === 'LOCAL') {
+                  setError(t('sync.savedLocally'));
+                  return;
+                }
+                router.replace('/vaccinations' as never);
+              })
               .catch(() => setError(t('errors.generic')));
           }}
         >

@@ -6,6 +6,7 @@ import { KeyboardAvoidingView, Platform } from 'react-native';
 import { Body, ErrorState, Field, PrimaryButton, Screen, Title } from '@/components/ui';
 import { apiClient } from '@/lib/api';
 import { saveRefreshToken } from '@/lib/secure-tokens';
+import { setActiveLocalUser } from '@/lib/sqlite';
 import { useLocaleStore } from '@/stores/locale-store';
 import { useSessionStore } from '@/stores/session-store';
 
@@ -37,7 +38,7 @@ export default function LoginScreen() {
               .post<{
                 accessToken: string;
                 refreshToken?: string;
-                user: { activeFarmId: string | null };
+                user: { id: string; activeFarmId: string | null };
               }>('/api/v1/auth/login', { email, password })
               .then(async (result) => {
                 if (result.refreshToken) {
@@ -45,8 +46,10 @@ export default function LoginScreen() {
                 }
                 setSession({
                   accessToken: result.accessToken,
+                  userId: result.user.id,
                   activeFarmId: result.user.activeFarmId,
                 });
+                await setActiveLocalUser(result.user.id);
                 router.replace('/');
               })
               .catch(() => setError(t('auth.failed')))

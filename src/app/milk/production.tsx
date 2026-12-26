@@ -7,12 +7,15 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import type { Animal, MilkProductionRecord, MilkingSession } from '@livestockpro/shared-types';
 
 import { apiClient } from '@/lib/api';
+import { createLocalId, submitFarmWrite } from '@/lib/submit';
 import { useLocaleStore } from '@/stores/locale-store';
 import { useSessionStore } from '@/stores/session-store';
 
 export default function MilkProductionScreen() {
   const t = useLocaleStore((state) => state.t);
   const farmId = useSessionStore((state) => state.activeFarmId);
+  const tenantId = useSessionStore((state) => state.tenantId);
+  const userId = useSessionStore((state) => state.userId);
   const [quantity, setQuantity] = useState('');
   const [producedAt, setProducedAt] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -58,9 +61,24 @@ export default function MilkProductionScreen() {
               setError(t('milk.validationFailed'));
               return;
             }
-            void apiClient
-              .post('/api/v1/milk-production', parsed.data)
-              .then(() => records.refetch())
+            const entityId = createLocalId();
+            void submitFarmWrite({
+              userId: userId ?? 'anonymous',
+              tenantId: tenantId ?? '',
+              farmId: farmId ?? '',
+              entityType: 'milk_production',
+              entityId,
+              operationType: 'CREATE',
+              payload: { ...parsed.data, id: entityId, animalId: parsed.data.animalId },
+              online: () => apiClient.post('/api/v1/milk-production', { ...parsed.data, id: entityId }),
+            })
+              .then((submitted) => {
+                if (submitted.status === 'LOCAL') {
+                  setError(t('sync.savedLocally'));
+                  return;
+                }
+                void records.refetch();
+              })
               .catch(() => setError(t('errors.generic')));
           }}
         >
