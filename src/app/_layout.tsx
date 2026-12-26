@@ -73,6 +73,14 @@ export default function RootLayout() {
         <Stack.Screen name="milk/storage" options={{ title: t('nav.milkStorage') }} />
         <Stack.Screen name="milk/quality" options={{ title: t('nav.milkQuality') }} />
         <Stack.Screen name="animals/[id]/milk" options={{ title: t('milk.historyTitle') }} />
+        <Stack.Screen name="reminders/index" options={{ title: t('nav.reminderDashboard') }} />
+        <Stack.Screen name="reminders/list" options={{ title: t('reminders.listTitle') }} />
+        <Stack.Screen name="reminders/upcoming" options={{ title: t('reminders.upcomingTitle') }} />
+        <Stack.Screen name="reminders/overdue" options={{ title: t('reminders.overdueTitle') }} />
+        <Stack.Screen name="reminders/assigned" options={{ title: t('reminders.assignedTitle') }} />
+        <Stack.Screen name="reminders/[id]" options={{ title: t('reminders.detailsTitle') }} />
+        <Stack.Screen name="notifications/index" options={{ title: t('reminders.notificationsTitle') }} />
+        <Stack.Screen name="notifications/preferences" options={{ title: t('reminders.preferencesTitle') }} />
       </Stack>
     </AppProviders>
   );
