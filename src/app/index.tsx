@@ -54,6 +54,21 @@ export default function HomeScreen() {
           </Text>
           <Text style={[styles.body, direction === 'rtl' && styles.rtlText]}>{healthMessage}</Text>
         </View>
+        <Link href={'/pregnancies' as never} asChild>
+          <Pressable style={styles.button}>
+            <Text style={styles.buttonText}>{t('nav.pregnancies')}</Text>
+          </Pressable>
+        </Link>
+        <Link href={'/animals' as never} asChild>
+          <Pressable style={styles.button}>
+            <Text style={styles.buttonText}>{t('nav.animals')}</Text>
+          </Pressable>
+        </Link>
+        <Link href={'/login' as never} asChild>
+          <Pressable style={styles.button}>
+            <Text style={styles.buttonText}>{t('nav.login')}</Text>
+          </Pressable>
+        </Link>
         <Link href="/settings" asChild>
           <Pressable style={styles.button}>
             <Text style={styles.buttonText}>{t('nav.settings')}</Text>

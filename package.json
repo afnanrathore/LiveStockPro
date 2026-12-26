@@ -22,6 +22,7 @@
     "@livestockpro/validation": "workspace:*",
     "@tanstack/react-query": "^5.90.12",
     "expo": "~58.1.5",
+    "expo-camera": "~58.0.15",
     "expo-constants": "~58.0.16",
     "expo-device": "~58.0.5",
     "expo-font": "~58.0.12",
