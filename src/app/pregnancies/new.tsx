@@ -23,7 +23,8 @@ export default function RegisterPregnancyScreen() {
   const animalsQuery = useQuery({
     queryKey: ['mobile-pregnancy-animals', farmId],
     enabled: Boolean(farmId),
-    queryFn: () => apiClient.get<{ items: Animal[] }>(`/api/v1/animals?farmId=${farmId}&pageSize=50`),
+    queryFn: () =>
+      apiClient.get<{ items: Animal[] }>(`/api/v1/animals?farmId=${farmId}&pageSize=50`),
   });
 
   return (
@@ -65,7 +66,8 @@ export default function RegisterPregnancyScreen() {
               entityId,
               operationType: 'CREATE',
               payload: { ...parsed.data, id: entityId, animalId: parsed.data.animalId },
-              online: () => apiClient.post<Pregnancy>('/api/v1/pregnancies', { ...parsed.data, id: entityId }),
+              online: () =>
+                apiClient.post<Pregnancy>('/api/v1/pregnancies', { ...parsed.data, id: entityId }),
             })
               .then((submitted) => {
                 if (submitted.status === 'LOCAL') {
@@ -88,8 +90,19 @@ const styles = StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: '#f8fafc' },
   content: { padding: 20, gap: 12 },
   title: { fontSize: 28, fontWeight: '700' },
-  input: { borderWidth: 1, borderColor: '#cbd5e1', borderRadius: 12, padding: 12, backgroundColor: '#ffffff' },
-  button: { backgroundColor: '#14532d', borderRadius: 12, paddingVertical: 12, alignItems: 'center' },
+  input: {
+    borderWidth: 1,
+    borderColor: '#cbd5e1',
+    borderRadius: 12,
+    padding: 12,
+    backgroundColor: '#ffffff',
+  },
+  button: {
+    backgroundColor: '#14532d',
+    borderRadius: 12,
+    paddingVertical: 12,
+    alignItems: 'center',
+  },
   buttonText: { color: '#ffffff', fontWeight: '600' },
   error: { color: '#b91c1c' },
 });

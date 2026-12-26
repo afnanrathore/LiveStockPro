@@ -16,7 +16,9 @@ export default function AssignedRemindersScreen() {
     queryKey: ['mobile-assigned-reminders', farmId],
     enabled: Boolean(farmId),
     queryFn: () =>
-      apiClient.get<{ items: Reminder[] }>(`/api/v1/reminders?farmId=${farmId}&assignedToMe=true&pageSize=25`),
+      apiClient.get<{ items: Reminder[] }>(
+        `/api/v1/reminders?farmId=${farmId}&assignedToMe=true&pageSize=25`,
+      ),
   });
 
   return (

@@ -25,16 +25,32 @@ export default function FeedReceiveScreen() {
   const storage = useQuery({
     queryKey: ['mobile-feed-storage', farmId],
     enabled: Boolean(farmId),
-    queryFn: () => apiClient.get<FeedStorageLocation[]>(`/api/v1/feed-storage-locations?farmId=${farmId}`),
+    queryFn: () =>
+      apiClient.get<FeedStorageLocation[]>(`/api/v1/feed-storage-locations?farmId=${farmId}`),
   });
 
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content}>
         <Text style={styles.title}>{t('feed.receiveTitle')}</Text>
-        <TextInput value={quantity} onChangeText={setQuantity} placeholder={t('feed.quantity')} style={styles.input} />
-        <TextInput value={lotNumber} onChangeText={setLotNumber} placeholder={t('feed.lotNumber')} style={styles.input} />
-        <TextInput value={receivedDate} onChangeText={setReceivedDate} placeholder="YYYY-MM-DD" style={styles.input} />
+        <TextInput
+          value={quantity}
+          onChangeText={setQuantity}
+          placeholder={t('feed.quantity')}
+          style={styles.input}
+        />
+        <TextInput
+          value={lotNumber}
+          onChangeText={setLotNumber}
+          placeholder={t('feed.lotNumber')}
+          style={styles.input}
+        />
+        <TextInput
+          value={receivedDate}
+          onChangeText={setReceivedDate}
+          placeholder="YYYY-MM-DD"
+          style={styles.input}
+        />
         {error ? <Text style={styles.error}>{error}</Text> : null}
         <Pressable
           style={styles.button}
@@ -72,8 +88,19 @@ const styles = StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: '#f8fafc' },
   content: { padding: 20, gap: 12 },
   title: { fontSize: 28, fontWeight: '700' },
-  input: { borderWidth: 1, borderColor: '#cbd5e1', borderRadius: 12, padding: 12, backgroundColor: '#ffffff' },
-  button: { backgroundColor: '#14532d', borderRadius: 12, paddingVertical: 12, alignItems: 'center' },
+  input: {
+    borderWidth: 1,
+    borderColor: '#cbd5e1',
+    borderRadius: 12,
+    padding: 12,
+    backgroundColor: '#ffffff',
+  },
+  button: {
+    backgroundColor: '#14532d',
+    borderRadius: 12,
+    paddingVertical: 12,
+    alignItems: 'center',
+  },
   buttonText: { color: '#ffffff', fontWeight: '600' },
   error: { color: '#b91c1c' },
 });

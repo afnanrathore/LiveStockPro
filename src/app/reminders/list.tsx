@@ -5,7 +5,16 @@ import { Pressable } from 'react-native';
 
 import type { Reminder } from '@livestockpro/shared-types';
 
-import { Body, Card, EmptyState, Field, LoadingState, PrimaryButton, Screen, Title } from '@/components/ui';
+import {
+  Body,
+  Card,
+  EmptyState,
+  Field,
+  LoadingState,
+  PrimaryButton,
+  Screen,
+  Title,
+} from '@/components/ui';
 import { apiClient } from '@/lib/api';
 import { farmQueryKey } from '@/lib/query-client';
 import { useLocaleStore } from '@/stores/locale-store';
@@ -28,7 +37,14 @@ export default function ReminderListScreen() {
   return (
     <Screen>
       <Title>{t('reminders.listTitle')}</Title>
-      <Field label={t('reminders.title')} value={search} onChangeText={(value) => { setSearch(value); setPage(1); }} />
+      <Field
+        label={t('reminders.title')}
+        value={search}
+        onChangeText={(value) => {
+          setSearch(value);
+          setPage(1);
+        }}
+      />
       <Link href={'/reminders/new' as never}>
         <Body>{t('reminders.createTitle')}</Body>
       </Link>
@@ -45,7 +61,11 @@ export default function ReminderListScreen() {
           </Pressable>
         </Link>
       ))}
-      <PrimaryButton label={t('animals.previous')} disabled={page <= 1} onPress={() => setPage((value) => Math.max(1, value - 1))} />
+      <PrimaryButton
+        label={t('animals.previous')}
+        disabled={page <= 1}
+        onPress={() => setPage((value) => Math.max(1, value - 1))}
+      />
       <PrimaryButton
         label={t('animals.next')}
         disabled={page >= (query.data?.totalPages ?? 1)}

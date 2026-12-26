@@ -15,7 +15,12 @@ export default function ResetPasswordScreen() {
     <Screen>
       <Title>{t('auth.resetTitle')}</Title>
       <Field label={t('auth.resetToken')} value={token} onChangeText={setToken} />
-      <Field label={t('auth.password')} value={password} onChangeText={setPassword} secureTextEntry />
+      <Field
+        label={t('auth.password')}
+        value={password}
+        onChangeText={setPassword}
+        secureTextEntry
+      />
       {error ? <ErrorState label={error} /> : null}
       <PrimaryButton
         label={t('auth.resetSubmit')}

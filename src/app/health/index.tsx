@@ -21,7 +21,10 @@ export default function HealthRecordsScreen() {
   const list = useQuery({
     queryKey: ['mobile-health-records', farmId],
     enabled: Boolean(token && farmId),
-    queryFn: () => apiClient.get<{ items: HealthRecord[] }>(`/api/v1/health-records?farmId=${farmId}&pageSize=25`),
+    queryFn: () =>
+      apiClient.get<{ items: HealthRecord[] }>(
+        `/api/v1/health-records?farmId=${farmId}&pageSize=25`,
+      ),
   });
 
   return (
@@ -74,8 +77,19 @@ const styles = StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: '#f8fafc' },
   content: { padding: 20, gap: 12 },
   title: { fontSize: 28, fontWeight: '700' },
-  button: { backgroundColor: '#14532d', borderRadius: 12, paddingVertical: 12, alignItems: 'center' },
+  button: {
+    backgroundColor: '#14532d',
+    borderRadius: 12,
+    paddingVertical: 12,
+    alignItems: 'center',
+  },
   buttonText: { color: '#ffffff', fontWeight: '600' },
-  card: { backgroundColor: '#ffffff', borderRadius: 16, padding: 16, borderWidth: 1, borderColor: '#e2e8f0' },
+  card: {
+    backgroundColor: '#ffffff',
+    borderRadius: 16,
+    padding: 16,
+    borderWidth: 1,
+    borderColor: '#e2e8f0',
+  },
   cardTitle: { fontSize: 18, fontWeight: '600' },
 });

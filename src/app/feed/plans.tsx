@@ -14,7 +14,8 @@ export default function FeedPlansScreen() {
   const query = useQuery({
     queryKey: ['mobile-feed-plans', farmId],
     enabled: Boolean(farmId),
-    queryFn: () => apiClient.get<{ items: FeedPlan[] }>(`/api/v1/feed-plans?farmId=${farmId}&pageSize=25`),
+    queryFn: () =>
+      apiClient.get<{ items: FeedPlan[] }>(`/api/v1/feed-plans?farmId=${farmId}&pageSize=25`),
   });
 
   return (

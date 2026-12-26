@@ -22,13 +22,22 @@ export default function RegisterScreen() {
       <Title>{t('auth.register')}</Title>
       <Field label={t('auth.displayName')} value={displayName} onChangeText={setDisplayName} />
       <Field label={t('auth.email')} value={email} onChangeText={setEmail} autoCapitalize="none" />
-      <Field label={t('auth.password')} value={password} onChangeText={setPassword} secureTextEntry />
+      <Field
+        label={t('auth.password')}
+        value={password}
+        onChangeText={setPassword}
+        secureTextEntry
+      />
       {error ? <ErrorState label={error} /> : null}
       <PrimaryButton
         label={t('auth.register')}
         disabled={submitting}
         onPress={() => {
-          if (!emailSchema.safeParse(email).success || displayName.trim().length < 2 || password.length < 10) {
+          if (
+            !emailSchema.safeParse(email).success ||
+            displayName.trim().length < 2 ||
+            password.length < 10
+          ) {
             setError(t('auth.failed'));
             return;
           }
@@ -46,7 +55,10 @@ export default function RegisterScreen() {
               if (result.refreshToken) {
                 await saveRefreshToken(result.refreshToken);
               }
-              setSession({ accessToken: result.accessToken, activeFarmId: result.user.activeFarmId });
+              setSession({
+                accessToken: result.accessToken,
+                activeFarmId: result.user.activeFarmId,
+              });
               router.replace('/');
             })
             .catch(() => setError(t('errors.generic')))

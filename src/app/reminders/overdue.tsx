@@ -15,7 +15,9 @@ export default function OverdueRemindersScreen() {
     queryKey: ['mobile-overdue-reminders', farmId],
     enabled: Boolean(farmId),
     queryFn: () =>
-      apiClient.get<{ items: Reminder[] }>(`/api/v1/reminders?farmId=${farmId}&timing=OVERDUE&pageSize=25`),
+      apiClient.get<{ items: Reminder[] }>(
+        `/api/v1/reminders?farmId=${farmId}&timing=OVERDUE&pageSize=25`,
+      ),
   });
 
   return (

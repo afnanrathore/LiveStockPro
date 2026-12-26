@@ -15,7 +15,9 @@ export default function UpcomingRemindersScreen() {
     queryKey: ['mobile-upcoming-reminders', farmId],
     enabled: Boolean(farmId),
     queryFn: () =>
-      apiClient.get<{ items: Reminder[] }>(`/api/v1/reminders?farmId=${farmId}&timing=UPCOMING&pageSize=25`),
+      apiClient.get<{ items: Reminder[] }>(
+        `/api/v1/reminders?farmId=${farmId}&timing=UPCOMING&pageSize=25`,
+      ),
   });
 
   return (

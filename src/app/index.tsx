@@ -44,17 +44,20 @@ export default function HomeScreen() {
   const animals = useQuery({
     queryKey: farmQueryKey(farmId, 'animal-dashboard'),
     enabled: Boolean(token && farmId),
-    queryFn: () => apiClient.get<AnimalDashboardStats>(`/api/v1/animals/dashboard?farmId=${farmId}`),
+    queryFn: () =>
+      apiClient.get<AnimalDashboardStats>(`/api/v1/animals/dashboard?farmId=${farmId}`),
   });
   const pregnancies = useQuery({
     queryKey: farmQueryKey(farmId, 'pregnancy-dashboard'),
     enabled: Boolean(token && farmId),
-    queryFn: () => apiClient.get<PregnancyDashboardStats>(`/api/v1/pregnancies/dashboard?farmId=${farmId}`),
+    queryFn: () =>
+      apiClient.get<PregnancyDashboardStats>(`/api/v1/pregnancies/dashboard?farmId=${farmId}`),
   });
   const vaccinations = useQuery({
     queryKey: farmQueryKey(farmId, 'vaccination-dashboard'),
     enabled: Boolean(token && farmId),
-    queryFn: () => apiClient.get<VaccinationDashboardStats>(`/api/v1/vaccinations/dashboard?farmId=${farmId}`),
+    queryFn: () =>
+      apiClient.get<VaccinationDashboardStats>(`/api/v1/vaccinations/dashboard?farmId=${farmId}`),
   });
   const health = useQuery({
     queryKey: farmQueryKey(farmId, 'health-dashboard'),
@@ -74,7 +77,8 @@ export default function HomeScreen() {
   const reminders = useQuery({
     queryKey: farmQueryKey(farmId, 'reminder-dashboard'),
     enabled: Boolean(token && farmId),
-    queryFn: () => apiClient.get<ReminderDashboardStats>(`/api/v1/reminders/dashboard?farmId=${farmId}`),
+    queryFn: () =>
+      apiClient.get<ReminderDashboardStats>(`/api/v1/reminders/dashboard?farmId=${farmId}`),
   });
 
   if (!hydrated) {
@@ -107,8 +111,12 @@ export default function HomeScreen() {
     );
   }
 
-  const loading = [animals, pregnancies, vaccinations, health, feed, milk, reminders].some((query) => query.isPending);
-  const failed = [animals, pregnancies, vaccinations, health, feed, milk, reminders].some((query) => query.isError);
+  const loading = [animals, pregnancies, vaccinations, health, feed, milk, reminders].some(
+    (query) => query.isPending,
+  );
+  const failed = [animals, pregnancies, vaccinations, health, feed, milk, reminders].some(
+    (query) => query.isError,
+  );
 
   return (
     <Screen>
@@ -146,7 +154,12 @@ export default function HomeScreen() {
         <Link key={href} href={href as never} asChild>
           <Pressable
             accessibilityRole="button"
-            style={{ backgroundColor: '#14532d', borderRadius: 12, paddingVertical: 14, alignItems: 'center' }}
+            style={{
+              backgroundColor: '#14532d',
+              borderRadius: 12,
+              paddingVertical: 14,
+              alignItems: 'center',
+            }}
           >
             <Text style={{ color: '#ffffff', fontWeight: '600' }}>{t(key)}</Text>
           </Pressable>

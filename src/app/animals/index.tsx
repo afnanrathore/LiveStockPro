@@ -5,7 +5,16 @@ import { Pressable } from 'react-native';
 
 import type { Animal } from '@livestockpro/shared-types';
 
-import { Body, Card, EmptyState, Field, LoadingState, PrimaryButton, Screen, Title } from '@/components/ui';
+import {
+  Body,
+  Card,
+  EmptyState,
+  Field,
+  LoadingState,
+  PrimaryButton,
+  Screen,
+  Title,
+} from '@/components/ui';
 import { apiClient } from '@/lib/api';
 import { farmQueryKey } from '@/lib/query-client';
 import { useLocaleStore } from '@/stores/locale-store';
@@ -53,7 +62,14 @@ export default function AnimalListScreen() {
   return (
     <Screen>
       <Title>{t('animals.listTitle')}</Title>
-      <Field label={t('animals.search')} value={search} onChangeText={(value) => { setSearch(value); setPage(1); }} />
+      <Field
+        label={t('animals.search')}
+        value={search}
+        onChangeText={(value) => {
+          setSearch(value);
+          setPage(1);
+        }}
+      />
       <Link href={'/animals/new' as never} asChild>
         <Pressable>
           <Body>{t('nav.registerAnimal')}</Body>
@@ -76,7 +92,11 @@ export default function AnimalListScreen() {
           </Pressable>
         </Link>
       ))}
-      <PrimaryButton label={t('animals.previous')} disabled={page <= 1} onPress={() => setPage((value) => Math.max(1, value - 1))} />
+      <PrimaryButton
+        label={t('animals.previous')}
+        disabled={page <= 1}
+        onPress={() => setPage((value) => Math.max(1, value - 1))}
+      />
       <Body>
         {t('animals.page')} {page} / {query.data?.totalPages ?? 1}
       </Body>

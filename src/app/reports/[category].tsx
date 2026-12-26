@@ -16,7 +16,8 @@ export default function ReportCategoryScreen() {
   const query = useQuery({
     queryKey: farmQueryKey(farmId, 'reports', category),
     enabled: Boolean(farmId && category),
-    queryFn: () => apiClient.get<FarmReport>(`/api/v1/reports/${category}?farmId=${farmId}&pageSize=10`),
+    queryFn: () =>
+      apiClient.get<FarmReport>(`/api/v1/reports/${category}?farmId=${farmId}&pageSize=10`),
   });
 
   if (!farmId) {

@@ -21,7 +21,8 @@ export default function RecordVaccinationScreen() {
   const animalsQuery = useQuery({
     queryKey: ['mobile-vaccination-animals', farmId],
     enabled: Boolean(farmId),
-    queryFn: () => apiClient.get<{ items: Animal[] }>(`/api/v1/animals?farmId=${farmId}&pageSize=50`),
+    queryFn: () =>
+      apiClient.get<{ items: Animal[] }>(`/api/v1/animals?farmId=${farmId}&pageSize=50`),
   });
   const vaccinesQuery = useQuery({
     queryKey: ['mobile-vaccines'],
@@ -83,8 +84,19 @@ const styles = StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: '#f8fafc' },
   content: { padding: 20, gap: 12 },
   title: { fontSize: 28, fontWeight: '700' },
-  input: { borderWidth: 1, borderColor: '#cbd5e1', borderRadius: 12, padding: 12, backgroundColor: '#ffffff' },
-  button: { backgroundColor: '#14532d', borderRadius: 12, paddingVertical: 12, alignItems: 'center' },
+  input: {
+    borderWidth: 1,
+    borderColor: '#cbd5e1',
+    borderRadius: 12,
+    padding: 12,
+    backgroundColor: '#ffffff',
+  },
+  button: {
+    backgroundColor: '#14532d',
+    borderRadius: 12,
+    paddingVertical: 12,
+    alignItems: 'center',
+  },
   buttonText: { color: '#ffffff', fontWeight: '600' },
   error: { color: '#b91c1c' },
 });

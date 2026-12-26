@@ -15,7 +15,8 @@ export default function ReminderDashboardScreen() {
   const query = useQuery({
     queryKey: ['mobile-reminder-dashboard', farmId],
     enabled: Boolean(farmId),
-    queryFn: () => apiClient.get<ReminderDashboardStats>(`/api/v1/reminders/dashboard?farmId=${farmId}`),
+    queryFn: () =>
+      apiClient.get<ReminderDashboardStats>(`/api/v1/reminders/dashboard?farmId=${farmId}`),
   });
 
   return (
@@ -65,6 +66,11 @@ const styles = StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: '#f8fafc' },
   content: { padding: 20, gap: 12 },
   title: { fontSize: 28, fontWeight: '700' },
-  button: { backgroundColor: '#14532d', borderRadius: 12, paddingVertical: 12, alignItems: 'center' },
+  button: {
+    backgroundColor: '#14532d',
+    borderRadius: 12,
+    paddingVertical: 12,
+    alignItems: 'center',
+  },
   buttonText: { color: '#ffffff', fontWeight: '600' },
 });

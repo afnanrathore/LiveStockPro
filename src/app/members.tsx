@@ -1,7 +1,17 @@
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 
-import { Body, Card, EmptyState, ErrorState, Field, LoadingState, PrimaryButton, Screen, Title } from '@/components/ui';
+import {
+  Body,
+  Card,
+  EmptyState,
+  ErrorState,
+  Field,
+  LoadingState,
+  PrimaryButton,
+  Screen,
+  Title,
+} from '@/components/ui';
 import { apiClient } from '@/lib/api';
 import { farmQueryKey } from '@/lib/query-client';
 import { useLocaleStore } from '@/stores/locale-store';
@@ -39,7 +49,12 @@ export default function MembersScreen() {
       {members.isPending ? <LoadingState label={t('dashboard.loading')} /> : null}
       {canShowAction('farm.manage_members', permissions) ? (
         <>
-          <Field label={t('auth.email')} value={email} onChangeText={setEmail} autoCapitalize="none" />
+          <Field
+            label={t('auth.email')}
+            value={email}
+            onChangeText={setEmail}
+            autoCapitalize="none"
+          />
           <PrimaryButton
             label={t('organization.addMember')}
             onPress={() => {

@@ -54,19 +54,37 @@ export default function RootLayout() {
         <Stack.Screen name="animals/[id]" options={{ title: t('animals.profileTitle') }} />
         <Stack.Screen name="animals/[id]/edit" options={{ title: t('animals.editTitle') }} />
         <Stack.Screen name="animals/[id]/history" options={{ title: t('animals.historyTitle') }} />
-        <Stack.Screen name="animals/[id]/transfer" options={{ title: t('animals.transferTitle') }} />
+        <Stack.Screen
+          name="animals/[id]/transfer"
+          options={{ title: t('animals.transferTitle') }}
+        />
         <Stack.Screen name="pregnancies/index" options={{ title: t('nav.pregnancies') }} />
         <Stack.Screen name="pregnancies/new" options={{ title: t('nav.registerPregnancy') }} />
         <Stack.Screen name="pregnancies/[id]" options={{ title: t('pregnancy.detailsTitle') }} />
-        <Stack.Screen name="pregnancies/[id]/check" options={{ title: t('pregnancy.recordCheck') }} />
-        <Stack.Screen name="pregnancies/[id]/outcome" options={{ title: t('pregnancy.recordOutcome') }} />
-        <Stack.Screen name="pregnancies/[id]/breeding" options={{ title: t('pregnancy.recordBreeding') }} />
+        <Stack.Screen
+          name="pregnancies/[id]/check"
+          options={{ title: t('pregnancy.recordCheck') }}
+        />
+        <Stack.Screen
+          name="pregnancies/[id]/outcome"
+          options={{ title: t('pregnancy.recordOutcome') }}
+        />
+        <Stack.Screen
+          name="pregnancies/[id]/breeding"
+          options={{ title: t('pregnancy.recordBreeding') }}
+        />
         <Stack.Screen name="vaccinations/index" options={{ title: t('nav.vaccinations') }} />
         <Stack.Screen name="vaccinations/plan" options={{ title: t('nav.planVaccination') }} />
         <Stack.Screen name="vaccinations/record" options={{ title: t('nav.recordVaccination') }} />
         <Stack.Screen name="vaccinations/catalog" options={{ title: t('nav.vaccines') }} />
-        <Stack.Screen name="vaccinations/schedules" options={{ title: t('nav.vaccinationSchedules') }} />
-        <Stack.Screen name="animals/[id]/vaccinations" options={{ title: t('vaccination.historyTitle') }} />
+        <Stack.Screen
+          name="vaccinations/schedules"
+          options={{ title: t('nav.vaccinationSchedules') }}
+        />
+        <Stack.Screen
+          name="animals/[id]/vaccinations"
+          options={{ title: t('vaccination.historyTitle') }}
+        />
         <Stack.Screen name="health/index" options={{ title: t('nav.healthRecords') }} />
         <Stack.Screen name="health/observation" options={{ title: t('nav.recordObservation') }} />
         <Stack.Screen name="health/visit" options={{ title: t('nav.clinicalVisit') }} />
@@ -84,11 +102,17 @@ export default function RootLayout() {
         <Stack.Screen name="breeding/index" options={{ title: t('nav.breedingDashboard') }} />
         <Stack.Screen name="breeding/heat" options={{ title: t('nav.heatObservations') }} />
         <Stack.Screen name="breeding/events" options={{ title: t('nav.breedingEvents') }} />
-        <Stack.Screen name="breeding/follow-ups" options={{ title: t('nav.reproductiveFollowUps') }} />
+        <Stack.Screen
+          name="breeding/follow-ups"
+          options={{ title: t('nav.reproductiveFollowUps') }}
+        />
         <Stack.Screen name="calving/index" options={{ title: t('nav.calvingDashboard') }} />
         <Stack.Screen name="calving/new" options={{ title: t('calving.createTitle') }} />
         <Stack.Screen name="calving/[id]" options={{ title: t('calving.detailsTitle') }} />
-        <Stack.Screen name="animals/[id]/breeding" options={{ title: t('breeding.historyTitle') }} />
+        <Stack.Screen
+          name="animals/[id]/breeding"
+          options={{ title: t('breeding.historyTitle') }}
+        />
         <Stack.Screen name="milk/index" options={{ title: t('nav.milkDashboard') }} />
         <Stack.Screen name="milk/production" options={{ title: t('nav.milkProduction') }} />
         <Stack.Screen name="milk/collections" options={{ title: t('nav.milkCollections') }} />
@@ -106,8 +130,14 @@ export default function RootLayout() {
         <Stack.Screen name="reminders/assigned" options={{ title: t('reminders.assignedTitle') }} />
         <Stack.Screen name="reminders/new" options={{ title: t('reminders.createTitle') }} />
         <Stack.Screen name="reminders/[id]" options={{ title: t('reminders.detailsTitle') }} />
-        <Stack.Screen name="notifications/index" options={{ title: t('reminders.notificationsTitle') }} />
-        <Stack.Screen name="notifications/preferences" options={{ title: t('reminders.preferencesTitle') }} />
+        <Stack.Screen
+          name="notifications/index"
+          options={{ title: t('reminders.notificationsTitle') }}
+        />
+        <Stack.Screen
+          name="notifications/preferences"
+          options={{ title: t('reminders.preferencesTitle') }}
+        />
         <Stack.Screen name="reports/index" options={{ title: t('reports.title') }} />
         <Stack.Screen name="reports/[category]" options={{ title: t('reports.title') }} />
       </Stack>

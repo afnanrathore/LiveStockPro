@@ -14,7 +14,8 @@ export default function AnimalVaccinationHistoryScreen() {
   const query = useQuery({
     queryKey: ['mobile-animal-vaccinations', id],
     enabled: Boolean(id),
-    queryFn: () => apiClient.get<AnimalVaccinationSummary>(`/api/v1/animals/${id}/vaccination-summary`),
+    queryFn: () =>
+      apiClient.get<AnimalVaccinationSummary>(`/api/v1/animals/${id}/vaccination-summary`),
   });
 
   return (

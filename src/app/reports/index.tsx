@@ -65,7 +65,14 @@ export default function ReportsHomeScreen() {
       ) : null}
       {LINKS.map(([href, key]) => (
         <Link key={href} href={href as never} asChild>
-          <Pressable style={{ backgroundColor: '#14532d', borderRadius: 12, paddingVertical: 14, alignItems: 'center' }}>
+          <Pressable
+            style={{
+              backgroundColor: '#14532d',
+              borderRadius: 12,
+              paddingVertical: 14,
+              alignItems: 'center',
+            }}
+          >
             <Text style={{ color: '#ffffff', fontWeight: '600' }}>{t(key)}</Text>
           </Pressable>
         </Link>

@@ -19,7 +19,12 @@ export default function RecordPregnancyCheckScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <Text style={styles.title}>{t('pregnancy.recordCheck')}</Text>
-      <TextInput value={checkDate} onChangeText={setCheckDate} placeholder="YYYY-MM-DD" style={styles.input} />
+      <TextInput
+        value={checkDate}
+        onChangeText={setCheckDate}
+        placeholder="YYYY-MM-DD"
+        style={styles.input}
+      />
       {status ? <Text>{status}</Text> : null}
       <Pressable
         style={styles.button}
@@ -60,7 +65,18 @@ export default function RecordPregnancyCheckScreen() {
 const styles = StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: '#f8fafc', padding: 20, gap: 12 },
   title: { fontSize: 28, fontWeight: '700' },
-  input: { borderWidth: 1, borderColor: '#cbd5e1', borderRadius: 12, padding: 12, backgroundColor: '#ffffff' },
-  button: { backgroundColor: '#14532d', borderRadius: 12, paddingVertical: 12, alignItems: 'center' },
+  input: {
+    borderWidth: 1,
+    borderColor: '#cbd5e1',
+    borderRadius: 12,
+    padding: 12,
+    backgroundColor: '#ffffff',
+  },
+  button: {
+    backgroundColor: '#14532d',
+    borderRadius: 12,
+    paddingVertical: 12,
+    alignItems: 'center',
+  },
   buttonText: { color: '#ffffff', fontWeight: '600' },
 });

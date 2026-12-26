@@ -24,7 +24,12 @@ export default function ReminderCreateScreen() {
     <Screen>
       <Title>{t('reminders.createTitle')}</Title>
       <Field label={t('reminders.title')} value={title} onChangeText={setTitle} />
-      <Field label={t('reminders.dueAt')} value={dueAt} onChangeText={setDueAt} placeholder="YYYY-MM-DD" />
+      <Field
+        label={t('reminders.dueAt')}
+        value={dueAt}
+        onChangeText={setDueAt}
+        placeholder="YYYY-MM-DD"
+      />
       {error ? <ErrorState label={error} /> : null}
       <PrimaryButton
         label={t('reminders.save')}
@@ -41,7 +46,9 @@ export default function ReminderCreateScreen() {
             return;
           }
           setSubmitting(true);
-          const entityId = globalThis.crypto?.randomUUID?.() ?? `00000000-0000-4000-8000-${Date.now().toString().padStart(12, '0')}`;
+          const entityId =
+            globalThis.crypto?.randomUUID?.() ??
+            `00000000-0000-4000-8000-${Date.now().toString().padStart(12, '0')}`;
           void submitFarmWrite({
             userId: userId ?? 'anonymous',
             tenantId: tenantId ?? '',
@@ -50,7 +57,8 @@ export default function ReminderCreateScreen() {
             entityId,
             operationType: 'CREATE',
             payload: { ...parsed.data, id: entityId },
-            online: () => apiClient.post<Reminder>('/api/v1/reminders', { ...parsed.data, id: entityId }),
+            online: () =>
+              apiClient.post<Reminder>('/api/v1/reminders', { ...parsed.data, id: entityId }),
           })
             .then((submitted) => {
               if (submitted.status === 'LOCAL') {

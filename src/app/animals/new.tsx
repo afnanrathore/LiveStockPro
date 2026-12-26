@@ -35,7 +35,12 @@ export default function RegisterAnimalScreen() {
           placeholder={t('animals.identificationNumber')}
           style={styles.input}
         />
-        <TextInput value={name} onChangeText={setName} placeholder={t('animals.name')} style={styles.input} />
+        <TextInput
+          value={name}
+          onChangeText={setName}
+          placeholder={t('animals.name')}
+          style={styles.input}
+        />
         {error ? <Text style={styles.error}>{error}</Text> : null}
         <Pressable
           style={styles.button}
@@ -52,7 +57,9 @@ export default function RegisterAnimalScreen() {
               setError(t('animals.validationFailed'));
               return;
             }
-            const entityId = globalThis.crypto?.randomUUID?.() ?? `00000000-0000-4000-8000-${Date.now().toString().padStart(12, '0')}`;
+            const entityId =
+              globalThis.crypto?.randomUUID?.() ??
+              `00000000-0000-4000-8000-${Date.now().toString().padStart(12, '0')}`;
             void submitFarmWrite({
               userId: userId ?? 'anonymous',
               tenantId: tenantId ?? '',
@@ -61,7 +68,8 @@ export default function RegisterAnimalScreen() {
               entityId,
               operationType: 'CREATE',
               payload: { ...parsed.data, id: entityId },
-              online: () => apiClient.post<Animal>('/api/v1/animals', { ...parsed.data, id: entityId }),
+              online: () =>
+                apiClient.post<Animal>('/api/v1/animals', { ...parsed.data, id: entityId }),
             })
               .then((submitted) => {
                 if (submitted.status === 'LOCAL') {

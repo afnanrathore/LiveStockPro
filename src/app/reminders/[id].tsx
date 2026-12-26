@@ -6,7 +6,15 @@ import { Alert } from 'react-native';
 
 import type { Reminder } from '@livestockpro/shared-types';
 
-import { Body, ErrorState, Field, LoadingState, PrimaryButton, Screen, Title } from '@/components/ui';
+import {
+  Body,
+  ErrorState,
+  Field,
+  LoadingState,
+  PrimaryButton,
+  Screen,
+  Title,
+} from '@/components/ui';
 import { apiClient } from '@/lib/api';
 import { useLocaleStore } from '@/stores/locale-store';
 import { canShowAction, useSessionStore } from '@/stores/session-store';
@@ -43,11 +51,19 @@ export default function ReminderDetailsScreen() {
         <PrimaryButton
           label={t('reminders.complete')}
           onPress={() => {
-            void apiClient.post(`/api/v1/reminders/${id}/complete`, {}).then(() => query.refetch()).catch(() => setError(t('errors.generic')));
+            void apiClient
+              .post(`/api/v1/reminders/${id}/complete`, {})
+              .then(() => query.refetch())
+              .catch(() => setError(t('errors.generic')));
           }}
         />
       ) : null}
-      <Field label={t('reminders.snooze')} value={snoozeDate} onChangeText={setSnoozeDate} placeholder="YYYY-MM-DD" />
+      <Field
+        label={t('reminders.snooze')}
+        value={snoozeDate}
+        onChangeText={setSnoozeDate}
+        placeholder="YYYY-MM-DD"
+      />
       <PrimaryButton
         label={t('reminders.snooze')}
         onPress={() => {
@@ -56,7 +72,10 @@ export default function ReminderDetailsScreen() {
             setError(t('reminders.validationFailed'));
             return;
           }
-          void apiClient.post(`/api/v1/reminders/${id}/snooze`, parsed.data).then(() => query.refetch()).catch(() => setError(t('errors.generic')));
+          void apiClient
+            .post(`/api/v1/reminders/${id}/snooze`, parsed.data)
+            .then(() => query.refetch())
+            .catch(() => setError(t('errors.generic')));
         }}
       />
       {canShowAction('reminders.cancel', permissions) ? (
@@ -68,7 +87,9 @@ export default function ReminderDetailsScreen() {
               {
                 text: t('reminders.cancel'),
                 onPress: () => {
-                  void apiClient.post(`/api/v1/reminders/${id}/cancel`, {}).then(() => query.refetch());
+                  void apiClient
+                    .post(`/api/v1/reminders/${id}/cancel`, {})
+                    .then(() => query.refetch());
                 },
               },
             ]);
@@ -78,7 +99,10 @@ export default function ReminderDetailsScreen() {
       <PrimaryButton
         label={t('reminders.reopen')}
         onPress={() => {
-          void apiClient.post(`/api/v1/reminders/${id}/reopen`, {}).then(() => query.refetch()).catch(() => setError(t('errors.generic')));
+          void apiClient
+            .post(`/api/v1/reminders/${id}/reopen`, {})
+            .then(() => query.refetch())
+            .catch(() => setError(t('errors.generic')));
         }}
       />
     </Screen>

@@ -14,7 +14,10 @@ export default function MilkCollectionsScreen() {
   const query = useQuery({
     queryKey: ['mobile-milk-collections', farmId],
     enabled: Boolean(farmId),
-    queryFn: () => apiClient.get<{ items: MilkCollection[] }>(`/api/v1/milk-collections?farmId=${farmId}&pageSize=25`),
+    queryFn: () =>
+      apiClient.get<{ items: MilkCollection[] }>(
+        `/api/v1/milk-collections?farmId=${farmId}&pageSize=25`,
+      ),
   });
 
   return (

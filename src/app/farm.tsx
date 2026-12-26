@@ -2,7 +2,15 @@ import { useQuery } from '@tanstack/react-query';
 import { Link, router } from 'expo-router';
 import { Alert, Pressable } from 'react-native';
 
-import { Body, Card, EmptyState, LoadingState, PrimaryButton, Screen, Title } from '@/components/ui';
+import {
+  Body,
+  Card,
+  EmptyState,
+  LoadingState,
+  PrimaryButton,
+  Screen,
+  Title,
+} from '@/components/ui';
 import { apiClient } from '@/lib/api';
 import { resolveLogoutDecision } from '@/lib/logout';
 import { farmQueryKey, invalidateFarmQueries } from '@/lib/query-client';
@@ -89,8 +97,16 @@ export default function FarmScreen() {
               confirm: () =>
                 new Promise<boolean>((resolve) => {
                   Alert.alert(t('sync.logoutTitle'), t('sync.logoutPending'), [
-                    { text: t('sync.logoutCancel'), style: 'cancel', onPress: () => resolve(false) },
-                    { text: t('sync.logoutProceed'), style: 'destructive', onPress: () => resolve(true) },
+                    {
+                      text: t('sync.logoutCancel'),
+                      style: 'cancel',
+                      onPress: () => resolve(false),
+                    },
+                    {
+                      text: t('sync.logoutProceed'),
+                      style: 'destructive',
+                      onPress: () => resolve(true),
+                    },
                   ]);
                 }),
             });

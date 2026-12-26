@@ -14,7 +14,8 @@ export default function NotificationPreferencesScreen() {
   const query = useQuery({
     queryKey: ['mobile-notification-preferences', farmId],
     enabled: Boolean(farmId),
-    queryFn: () => apiClient.get<NotificationPreference>(`/api/v1/notifications/preferences?farmId=${farmId}`),
+    queryFn: () =>
+      apiClient.get<NotificationPreference>(`/api/v1/notifications/preferences?farmId=${farmId}`),
   });
 
   return (
@@ -25,7 +26,8 @@ export default function NotificationPreferencesScreen() {
           {t('reminders.timezone')}: {query.data?.timezone ?? '—'}
         </Text>
         <Text>
-          {t('reminders.quietHours')}: {query.data?.quietHoursStart ?? '—'} – {query.data?.quietHoursEnd ?? '—'}
+          {t('reminders.quietHours')}: {query.data?.quietHoursStart ?? '—'} –{' '}
+          {query.data?.quietHoursEnd ?? '—'}
         </Text>
       </ScrollView>
     </SafeAreaView>

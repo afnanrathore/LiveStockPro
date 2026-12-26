@@ -6,7 +6,9 @@ export default function WithdrawalRecordsScreen() {
       titleKey="animalHealth.withdrawalTitle"
       emptyKey="animalHealth.empty"
       path={(farmId) => `/api/v1/withdrawal-records?farmId=${farmId}&pageSize=25`}
-      renderItem={(item) => `${String(item.verificationStatus ?? item.id)} · ${String(item.expectedEndDate ?? '—')}`}
+      renderItem={(item) =>
+        `${String(item.verificationStatus ?? item.id)} · ${String(item.expectedEndDate ?? '—')}`
+      }
     />
   );
 }

@@ -4,7 +4,15 @@ import { Platform } from 'react-native';
 
 import type { AppNotification } from '@livestockpro/shared-types';
 
-import { Body, Card, EmptyState, LoadingState, PrimaryButton, Screen, Title } from '@/components/ui';
+import {
+  Body,
+  Card,
+  EmptyState,
+  LoadingState,
+  PrimaryButton,
+  Screen,
+  Title,
+} from '@/components/ui';
 import { apiClient } from '@/lib/api';
 import { useLocaleStore } from '@/stores/locale-store';
 

@@ -9,9 +9,14 @@ export async function getDeviceId(): Promise<string> {
   if (!database) {
     return '00000000-0000-4000-8000-000000000001';
   }
-  const existing = await database.getFirstAsync<{ value: string }>('SELECT value FROM local_meta WHERE key = ?', 'device_id');
+  const existing = await database.getFirstAsync<{ value: string }>(
+    'SELECT value FROM local_meta WHERE key = ?',
+    'device_id',
+  );
   if (existing?.value) return existing.value;
-  const created = globalThis.crypto?.randomUUID?.() ?? `00000000-0000-4000-8000-${Date.now().toString().padStart(12, '0')}`;
+  const created =
+    globalThis.crypto?.randomUUID?.() ??
+    `00000000-0000-4000-8000-${Date.now().toString().padStart(12, '0')}`;
   await database.runAsync(
     'INSERT OR REPLACE INTO local_meta (key, value, updated_at) VALUES (?, ?, ?)',
     'device_id',
@@ -86,12 +91,19 @@ export async function syncFarm(farmId: string, tenantId: string) {
 
   const ready = pending.filter((item) => {
     if (!item.last_attempt_at) return true;
-    return Date.now() - new Date(item.last_attempt_at).getTime() >= syncRetryDelayMs(item.attempt_count);
+    return (
+      Date.now() - new Date(item.last_attempt_at).getTime() >= syncRetryDelayMs(item.attempt_count)
+    );
   });
 
   if (ready.length) {
     const response = await apiClient.post<{
-      results: Array<{ operationId: string; status: string; message?: string; conflictId?: string }>;
+      results: Array<{
+        operationId: string;
+        status: string;
+        message?: string;
+        conflictId?: string;
+      }>;
     }>('/api/v1/sync/push', {
       deviceId,
       farmId,
@@ -117,7 +129,10 @@ export async function syncFarm(farmId: string, tenantId: string) {
     }
   }
 
-  const cursorRow = await database.getFirstAsync<{ value: string }>('SELECT value FROM local_meta WHERE key = ?', `cursor:${farmId}`);
+  const cursorRow = await database.getFirstAsync<{ value: string }>(
+    'SELECT value FROM local_meta WHERE key = ?',
+    `cursor:${farmId}`,
+  );
   let cursor = cursorRow?.value ?? '0';
   let hasMore = true;
   while (hasMore) {

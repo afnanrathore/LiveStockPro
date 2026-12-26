@@ -1,7 +1,15 @@
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 
-import { Body, ErrorState, Field, LoadingState, PrimaryButton, Screen, Title } from '@/components/ui';
+import {
+  Body,
+  ErrorState,
+  Field,
+  LoadingState,
+  PrimaryButton,
+  Screen,
+  Title,
+} from '@/components/ui';
 import { apiClient } from '@/lib/api';
 import { useLocaleStore } from '@/stores/locale-store';
 import { useSessionStore } from '@/stores/session-store';
@@ -47,8 +55,18 @@ export default function ProfileScreen() {
             .catch(() => setError(t('errors.generic')));
         }}
       />
-      <Field label={t('auth.currentPassword')} value={currentPassword} onChangeText={setCurrentPassword} secureTextEntry />
-      <Field label={t('auth.newPassword')} value={newPassword} onChangeText={setNewPassword} secureTextEntry />
+      <Field
+        label={t('auth.currentPassword')}
+        value={currentPassword}
+        onChangeText={setCurrentPassword}
+        secureTextEntry
+      />
+      <Field
+        label={t('auth.newPassword')}
+        value={newPassword}
+        onChangeText={setNewPassword}
+        secureTextEntry
+      />
       <PrimaryButton
         label={t('auth.changePassword')}
         onPress={() => {

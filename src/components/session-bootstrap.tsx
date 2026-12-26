@@ -19,7 +19,9 @@ export function SessionBootstrap() {
     queryKey: farmQueryKey(farmId, 'permissions'),
     enabled: Boolean(token && farmId),
     queryFn: () =>
-      apiClient.get<{ permissions: string[]; tenantId: string }>(`/api/v1/me/farm-permissions?farmId=${farmId}`),
+      apiClient.get<{ permissions: string[]; tenantId: string }>(
+        `/api/v1/me/farm-permissions?farmId=${farmId}`,
+      ),
   });
 
   useEffect(() => {

@@ -53,7 +53,9 @@ export async function openLocalDatabase(): Promise<SQLite.SQLiteDatabase> {
       CREATE INDEX IF NOT EXISTS local_conflicts_farm_idx ON local_conflicts (farm_id, status);
     `);
     try {
-      await database.execAsync(`ALTER TABLE local_operations ADD COLUMN user_id TEXT NOT NULL DEFAULT ''`);
+      await database.execAsync(
+        `ALTER TABLE local_operations ADD COLUMN user_id TEXT NOT NULL DEFAULT ''`,
+      );
     } catch {
       // Column already exists on upgraded databases.
     }
@@ -133,7 +135,10 @@ export async function findPendingCreateOperationId(
 
 export async function getActiveLocalUser(): Promise<string | null> {
   const database = await openLocalDatabase();
-  const row = await database.getFirstAsync<{ value: string }>('SELECT value FROM local_meta WHERE key = ?', 'active_user');
+  const row = await database.getFirstAsync<{ value: string }>(
+    'SELECT value FROM local_meta WHERE key = ?',
+    'active_user',
+  );
   return row?.value ?? null;
 }
 
@@ -168,5 +173,7 @@ export async function clearUserLocalData(userId: string): Promise<void> {
 
 export async function clearAllLocalData(): Promise<void> {
   const database = await openLocalDatabase();
-  await database.execAsync('DELETE FROM local_entities; DELETE FROM local_operations; DELETE FROM local_conflicts;');
+  await database.execAsync(
+    'DELETE FROM local_entities; DELETE FROM local_operations; DELETE FROM local_conflicts;',
+  );
 }

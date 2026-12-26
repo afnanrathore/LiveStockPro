@@ -17,9 +17,15 @@ describe('mobile offline coverage and isolation', () => {
   it('confirms logout only when pending operations exist', async () => {
     expect(shouldConfirmLogout(0)).toBe(false);
     expect(shouldConfirmLogout(2)).toBe(true);
-    await expect(resolveLogoutDecision({ pendingCount: 0, confirm: async () => false })).resolves.toBe('proceed');
-    await expect(resolveLogoutDecision({ pendingCount: 3, confirm: async () => false })).resolves.toBe('cancel');
-    await expect(resolveLogoutDecision({ pendingCount: 3, confirm: async () => true })).resolves.toBe('proceed');
+    await expect(
+      resolveLogoutDecision({ pendingCount: 0, confirm: async () => false }),
+    ).resolves.toBe('proceed');
+    await expect(
+      resolveLogoutDecision({ pendingCount: 3, confirm: async () => false }),
+    ).resolves.toBe('cancel');
+    await expect(
+      resolveLogoutDecision({ pendingCount: 3, confirm: async () => true }),
+    ).resolves.toBe('proceed');
   });
 
   it('uses a native confirmation dialog and isolates the queue on logout', () => {

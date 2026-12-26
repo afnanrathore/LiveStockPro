@@ -24,7 +24,8 @@ export default function PlanVaccinationScreen() {
   const animalsQuery = useQuery({
     queryKey: ['mobile-vaccination-animals', farmId],
     enabled: Boolean(farmId),
-    queryFn: () => apiClient.get<{ items: Animal[] }>(`/api/v1/animals?farmId=${farmId}&pageSize=50`),
+    queryFn: () =>
+      apiClient.get<{ items: Animal[] }>(`/api/v1/animals?farmId=${farmId}&pageSize=50`),
   });
   const vaccinesQuery = useQuery({
     queryKey: ['mobile-vaccines'],
@@ -48,7 +49,12 @@ export default function PlanVaccinationScreen() {
           placeholder={vaccinesQuery.data?.items[0]?.id ?? t('vaccination.vaccine')}
           style={styles.input}
         />
-        <TextInput value={plannedDate} onChangeText={setPlannedDate} placeholder="YYYY-MM-DD" style={styles.input} />
+        <TextInput
+          value={plannedDate}
+          onChangeText={setPlannedDate}
+          placeholder="YYYY-MM-DD"
+          style={styles.input}
+        />
         {error ? <Text style={styles.error}>{error}</Text> : null}
         <Pressable
           style={styles.button}
@@ -73,7 +79,8 @@ export default function PlanVaccinationScreen() {
               entityId,
               operationType: 'CREATE',
               payload: { ...parsed.data, id: entityId, animalId: parsed.data.animalId },
-              online: () => apiClient.post('/api/v1/vaccination-plans', { ...parsed.data, id: entityId }),
+              online: () =>
+                apiClient.post('/api/v1/vaccination-plans', { ...parsed.data, id: entityId }),
             })
               .then((submitted) => {
                 if (submitted.status === 'LOCAL') {
@@ -96,8 +103,19 @@ const styles = StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: '#f8fafc' },
   content: { padding: 20, gap: 12 },
   title: { fontSize: 28, fontWeight: '700' },
-  input: { borderWidth: 1, borderColor: '#cbd5e1', borderRadius: 12, padding: 12, backgroundColor: '#ffffff' },
-  button: { backgroundColor: '#14532d', borderRadius: 12, paddingVertical: 12, alignItems: 'center' },
+  input: {
+    borderWidth: 1,
+    borderColor: '#cbd5e1',
+    borderRadius: 12,
+    padding: 12,
+    backgroundColor: '#ffffff',
+  },
+  button: {
+    backgroundColor: '#14532d',
+    borderRadius: 12,
+    paddingVertical: 12,
+    alignItems: 'center',
+  },
   buttonText: { color: '#ffffff', fontWeight: '600' },
   error: { color: '#b91c1c' },
 });

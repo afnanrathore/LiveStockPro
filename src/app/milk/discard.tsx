@@ -20,7 +20,12 @@ export default function MilkDiscardScreen() {
     <Screen>
       <Title>{t('milk.discardTitle')}</Title>
       <Body>{t('milk.withdrawalNotice')}</Body>
-      <Field label={t('milk.producedAt')} value={discardedAt} onChangeText={setDiscardedAt} placeholder="YYYY-MM-DD" />
+      <Field
+        label={t('milk.producedAt')}
+        value={discardedAt}
+        onChangeText={setDiscardedAt}
+        placeholder="YYYY-MM-DD"
+      />
       <Field label={t('milk.quantity')} value={quantity} onChangeText={setQuantity} />
       <Field label={t('milk.reason')} value={reason} onChangeText={setReason} />
       {error ? <ErrorState label={error} /> : null}
@@ -43,7 +48,10 @@ export default function MilkDiscardScreen() {
           }
           setSubmitting(true);
           void apiClient
-            .post<{ quantity: string; unit: string; reason: string }>('/api/v1/milk-discards', parsed.data)
+            .post<{ quantity: string; unit: string; reason: string }>(
+              '/api/v1/milk-discards',
+              parsed.data,
+            )
             .then((result) => setSaved(`${result.quantity} ${result.unit} · ${result.reason}`))
             .catch(() => setError(t('errors.generic')))
             .finally(() => setSubmitting(false));

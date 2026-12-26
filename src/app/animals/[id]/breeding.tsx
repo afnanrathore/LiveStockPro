@@ -14,7 +14,8 @@ export default function AnimalReproductiveSummaryScreen() {
   const query = useQuery({
     queryKey: ['mobile-animal-breeding', id],
     enabled: Boolean(id),
-    queryFn: () => apiClient.get<AnimalReproductiveTimeline>(`/api/v1/animals/${id}/breeding-history`),
+    queryFn: () =>
+      apiClient.get<AnimalReproductiveTimeline>(`/api/v1/animals/${id}/breeding-history`),
   });
 
   return (

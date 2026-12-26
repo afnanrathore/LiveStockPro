@@ -19,7 +19,10 @@ export default function MilkQualityScreen() {
   const query = useQuery({
     queryKey: ['mobile-milk-quality', farmId],
     enabled: Boolean(farmId),
-    queryFn: () => apiClient.get<{ items: MilkQualityRecord[] }>(`/api/v1/milk-quality?farmId=${farmId}&pageSize=25`),
+    queryFn: () =>
+      apiClient.get<{ items: MilkQualityRecord[] }>(
+        `/api/v1/milk-quality?farmId=${farmId}&pageSize=25`,
+      ),
   });
 
   return (
@@ -27,9 +30,24 @@ export default function MilkQualityScreen() {
       <ScrollView contentContainerStyle={styles.content}>
         <Text style={styles.title}>{t('milk.qualityTitle')}</Text>
         <Text>{t('milk.qualityNotice')}</Text>
-        <TextInput value={testType} onChangeText={setTestType} placeholder={t('milk.testType')} style={styles.input} />
-        <TextInput value={resultValue} onChangeText={setResultValue} placeholder={t('milk.result')} style={styles.input} />
-        <TextInput value={testedAt} onChangeText={setTestedAt} placeholder="YYYY-MM-DD" style={styles.input} />
+        <TextInput
+          value={testType}
+          onChangeText={setTestType}
+          placeholder={t('milk.testType')}
+          style={styles.input}
+        />
+        <TextInput
+          value={resultValue}
+          onChangeText={setResultValue}
+          placeholder={t('milk.result')}
+          style={styles.input}
+        />
+        <TextInput
+          value={testedAt}
+          onChangeText={setTestedAt}
+          placeholder="YYYY-MM-DD"
+          style={styles.input}
+        />
         <Pressable
           style={styles.button}
           onPress={() => {
@@ -59,7 +77,18 @@ const styles = StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: '#f8fafc' },
   content: { padding: 20, gap: 12 },
   title: { fontSize: 28, fontWeight: '700' },
-  input: { borderWidth: 1, borderColor: '#cbd5e1', borderRadius: 12, padding: 12, backgroundColor: '#ffffff' },
-  button: { backgroundColor: '#14532d', borderRadius: 12, paddingVertical: 12, alignItems: 'center' },
+  input: {
+    borderWidth: 1,
+    borderColor: '#cbd5e1',
+    borderRadius: 12,
+    padding: 12,
+    backgroundColor: '#ffffff',
+  },
+  button: {
+    backgroundColor: '#14532d',
+    borderRadius: 12,
+    paddingVertical: 12,
+    alignItems: 'center',
+  },
   buttonText: { color: '#ffffff', fontWeight: '600' },
 });

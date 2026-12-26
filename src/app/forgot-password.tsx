@@ -27,7 +27,9 @@ export default function ForgotPasswordScreen() {
           void apiClient
             .post<{ emailDispatched: boolean }>('/api/v1/auth/forgot-password', { email })
             .then((result) =>
-              setMessage(result.emailDispatched ? t('auth.resetRequested') : t('auth.resetEmailUnavailable')),
+              setMessage(
+                result.emailDispatched ? t('auth.resetRequested') : t('auth.resetEmailUnavailable'),
+              ),
             )
             .catch(() => setError(t('errors.generic')));
         }}

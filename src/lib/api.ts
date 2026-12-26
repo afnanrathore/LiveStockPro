@@ -14,15 +14,18 @@ export async function refreshAccessToken(): Promise<string | null> {
         useSessionStore.getState().clear();
         return null;
       }
-      const response = await fetch(`${mobileEnv.EXPO_PUBLIC_API_BASE_URL.replace(/\/+$/, '')}/api/v1/auth/refresh`, {
-        method: 'POST',
-        headers: {
-          Accept: 'application/json',
-          'Content-Type': 'application/json',
-          'x-client-type': 'mobile',
+      const response = await fetch(
+        `${mobileEnv.EXPO_PUBLIC_API_BASE_URL.replace(/\/+$/, '')}/api/v1/auth/refresh`,
+        {
+          method: 'POST',
+          headers: {
+            Accept: 'application/json',
+            'Content-Type': 'application/json',
+            'x-client-type': 'mobile',
+          },
+          body: JSON.stringify({ refreshToken }),
         },
-        body: JSON.stringify({ refreshToken }),
-      });
+      );
       if (!response.ok) {
         await clearRefreshToken();
         useSessionStore.getState().clear();

@@ -3,7 +3,10 @@ import { findPendingCreateOperationId, getActiveLocalUser, persistLocalEntity } 
 import { enqueueOperation } from '@/lib/sync-engine';
 
 export function createLocalId(): string {
-  return globalThis.crypto?.randomUUID?.() ?? `00000000-0000-4000-8000-${Date.now().toString().padStart(12, '0')}`;
+  return (
+    globalThis.crypto?.randomUUID?.() ??
+    `00000000-0000-4000-8000-${Date.now().toString().padStart(12, '0')}`
+  );
 }
 
 async function resolveDependsOn(input: {
@@ -20,7 +23,12 @@ async function resolveDependsOn(input: {
   ];
   for (const [entityType, entityId] of refs) {
     if (typeof entityId !== 'string' || !entityId) continue;
-    const operationId = await findPendingCreateOperationId(input.userId, input.farmId, entityType, entityId);
+    const operationId = await findPendingCreateOperationId(
+      input.userId,
+      input.farmId,
+      entityType,
+      entityId,
+    );
     if (operationId && !dependsOn.includes(operationId)) {
       dependsOn.push(operationId);
     }
@@ -52,7 +60,9 @@ export async function submitFarmWrite<T>(input: {
     }
     const operationId = createLocalId();
     const userId =
-      input.userId && input.userId !== 'anonymous' ? input.userId : ((await getActiveLocalUser()) ?? input.userId);
+      input.userId && input.userId !== 'anonymous'
+        ? input.userId
+        : ((await getActiveLocalUser()) ?? input.userId);
     const dependsOn = await resolveDependsOn({ ...input, userId });
     await enqueueOperation({
       userId,

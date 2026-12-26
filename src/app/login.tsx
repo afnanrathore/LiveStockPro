@@ -19,11 +19,25 @@ export default function LoginScreen() {
   const [submitting, setSubmitting] = useState(false);
 
   return (
-    <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+    <KeyboardAvoidingView
+      style={{ flex: 1 }}
+      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+    >
       <Screen>
         <Title>{t('auth.title')}</Title>
-        <Field label={t('auth.email')} value={email} onChangeText={setEmail} autoCapitalize="none" keyboardType="email-address" />
-        <Field label={t('auth.password')} value={password} onChangeText={setPassword} secureTextEntry />
+        <Field
+          label={t('auth.email')}
+          value={email}
+          onChangeText={setEmail}
+          autoCapitalize="none"
+          keyboardType="email-address"
+        />
+        <Field
+          label={t('auth.password')}
+          value={password}
+          onChangeText={setPassword}
+          secureTextEntry
+        />
         {error ? <ErrorState label={error} /> : null}
         <PrimaryButton
           label={t('auth.submit')}

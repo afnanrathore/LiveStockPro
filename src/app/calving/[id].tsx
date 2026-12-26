@@ -20,9 +20,9 @@ export default function CalvingDetailsScreen() {
     queryKey: ['mobile-calving', id],
     enabled: Boolean(id),
     queryFn: () =>
-      apiClient.get<CalvingRecord & { dam?: { speciesId?: string }; offspring?: CalvingOffspring[] }>(
-        `/api/v1/calving-records/${id}`,
-      ),
+      apiClient.get<
+        CalvingRecord & { dam?: { speciesId?: string }; offspring?: CalvingOffspring[] }
+      >(`/api/v1/calving-records/${id}`),
   });
 
   return (
@@ -40,7 +40,12 @@ export default function CalvingDetailsScreen() {
           placeholder={t('calving.identification')}
           style={styles.input}
         />
-        <TextInput value={name} onChangeText={setName} placeholder={t('calving.name')} style={styles.input} />
+        <TextInput
+          value={name}
+          onChangeText={setName}
+          placeholder={t('calving.name')}
+          style={styles.input}
+        />
         {error ? <Text style={styles.error}>{error}</Text> : null}
         <Pressable
           style={styles.button}
@@ -86,8 +91,19 @@ const styles = StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: '#f8fafc' },
   content: { padding: 20, gap: 12 },
   title: { fontSize: 28, fontWeight: '700' },
-  input: { borderWidth: 1, borderColor: '#cbd5e1', borderRadius: 12, padding: 12, backgroundColor: '#ffffff' },
-  button: { backgroundColor: '#14532d', borderRadius: 12, paddingVertical: 12, alignItems: 'center' },
+  input: {
+    borderWidth: 1,
+    borderColor: '#cbd5e1',
+    borderRadius: 12,
+    padding: 12,
+    backgroundColor: '#ffffff',
+  },
+  button: {
+    backgroundColor: '#14532d',
+    borderRadius: 12,
+    paddingVertical: 12,
+    alignItems: 'center',
+  },
   buttonText: { color: '#ffffff', fontWeight: '600' },
   error: { color: '#b91c1c' },
 });
