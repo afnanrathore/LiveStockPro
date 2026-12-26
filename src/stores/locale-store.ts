@@ -4,11 +4,14 @@ import { localePreferenceSchema } from '@livestockpro/validation';
 import { I18nManager } from 'react-native';
 import { create } from 'zustand';
 
+import { readLocalePreference, saveLocalePreference } from '@/lib/secure-tokens';
+
 interface LocaleState {
   locale: LocaleCode;
   direction: TextDirection;
   t: (key: TranslationKey) => string;
   setLocale: (locale: LocaleCode) => void;
+  hydrate: () => Promise<void>;
 }
 
 function applyNativeDirection(direction: TextDirection): void {
@@ -30,6 +33,24 @@ export const useLocaleStore = create<LocaleState>((set) => ({
   setLocale: (locale) => {
     const parsed = localePreferenceSchema.parse({ locale });
     const next = createTranslator(parsed.locale);
+    applyNativeDirection(next.direction);
+    void saveLocalePreference(next.locale);
+    set({
+      locale: next.locale,
+      direction: next.direction,
+      t: next.t,
+    });
+  },
+  hydrate: async () => {
+    const stored = await readLocalePreference();
+    if (!stored) {
+      return;
+    }
+    const parsed = localePreferenceSchema.safeParse({ locale: stored });
+    if (!parsed.success) {
+      return;
+    }
+    const next = createTranslator(parsed.data.locale);
     applyNativeDirection(next.direction);
     set({
       locale: next.locale,

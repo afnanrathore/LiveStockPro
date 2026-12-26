@@ -32,6 +32,16 @@ export default function FeedDashboardScreen() {
         <Text>
           {t('feed.lowStockCount')}: {dashboard.data?.lowStockCount ?? 0}
         </Text>
+        <Link href={'/feed/suppliers' as never} asChild>
+          <Pressable style={styles.button}>
+            <Text style={styles.buttonText}>{t('nav.feedSuppliers')}</Text>
+          </Pressable>
+        </Link>
+        <Link href={'/feed/storage' as never} asChild>
+          <Pressable style={styles.button}>
+            <Text style={styles.buttonText}>{t('nav.feedStorage')}</Text>
+          </Pressable>
+        </Link>
         <Link href={'/feed/catalog' as never} asChild>
           <Pressable style={styles.button}>
             <Text style={styles.buttonText}>{t('nav.feedCatalog')}</Text>

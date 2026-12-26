@@ -47,6 +47,11 @@ export default function HealthRecordsScreen() {
             <Text style={styles.buttonText}>{t('nav.treatmentRecord')}</Text>
           </Pressable>
         </Link>
+        <Link href={'/health/withdrawals' as never} asChild>
+          <Pressable style={styles.button}>
+            <Text style={styles.buttonText}>{t('nav.withdrawals')}</Text>
+          </Pressable>
+        </Link>
         <Link href={'/health/follow-ups' as never} asChild>
           <Pressable style={styles.button}>
             <Text style={styles.buttonText}>{t('nav.followUps')}</Text>

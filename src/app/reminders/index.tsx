@@ -31,6 +31,21 @@ export default function ReminderDashboardScreen() {
             <Text style={styles.buttonText}>{t('reminders.assignedTitle')}</Text>
           </Pressable>
         </Link>
+        <Link href={'/reminders/upcoming' as never} asChild>
+          <Pressable style={styles.button}>
+            <Text style={styles.buttonText}>{t('reminders.upcomingTitle')}</Text>
+          </Pressable>
+        </Link>
+        <Link href={'/reminders/overdue' as never} asChild>
+          <Pressable style={styles.button}>
+            <Text style={styles.buttonText}>{t('reminders.overdueTitle')}</Text>
+          </Pressable>
+        </Link>
+        <Link href={'/reminders/new' as never} asChild>
+          <Pressable style={styles.button}>
+            <Text style={styles.buttonText}>{t('reminders.createTitle')}</Text>
+          </Pressable>
+        </Link>
         <Link href={'/reminders/list' as never} asChild>
           <Pressable style={styles.button}>
             <Text style={styles.buttonText}>{t('reminders.listTitle')}</Text>

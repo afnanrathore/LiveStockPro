@@ -1,8 +1,9 @@
+import { emailSchema } from '@livestockpro/validation';
+import { Link, router } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { router } from 'expo-router';
+import { KeyboardAvoidingView, Platform } from 'react-native';
 
+import { Body, ErrorState, Field, PrimaryButton, Screen, Title } from '@/components/ui';
 import { apiClient } from '@/lib/api';
 import { saveRefreshToken } from '@/lib/secure-tokens';
 import { useLocaleStore } from '@/stores/locale-store';
@@ -14,29 +15,24 @@ export default function LoginScreen() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
 
   return (
-    <SafeAreaView style={styles.safeArea}>
-      <View style={styles.content}>
-        <Text style={styles.title}>{t('auth.title')}</Text>
-        <TextInput
-          value={email}
-          onChangeText={setEmail}
-          placeholder={t('auth.email')}
-          autoCapitalize="none"
-          style={styles.input}
-        />
-        <TextInput
-          value={password}
-          onChangeText={setPassword}
-          placeholder={t('auth.password')}
-          secureTextEntry
-          style={styles.input}
-        />
-        {error ? <Text style={styles.error}>{error}</Text> : null}
-        <Pressable
-          style={styles.button}
+    <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <Screen>
+        <Title>{t('auth.title')}</Title>
+        <Field label={t('auth.email')} value={email} onChangeText={setEmail} autoCapitalize="none" keyboardType="email-address" />
+        <Field label={t('auth.password')} value={password} onChangeText={setPassword} secureTextEntry />
+        {error ? <ErrorState label={error} /> : null}
+        <PrimaryButton
+          label={t('auth.submit')}
+          disabled={submitting}
           onPress={() => {
+            if (!emailSchema.safeParse(email).success || password.length < 1) {
+              setError(t('auth.failed'));
+              return;
+            }
+            setSubmitting(true);
             void apiClient
               .post<{
                 accessToken: string;
@@ -47,36 +43,23 @@ export default function LoginScreen() {
                 if (result.refreshToken) {
                   await saveRefreshToken(result.refreshToken);
                 }
-                setSession(result.accessToken, result.user.activeFarmId);
-                router.replace('/animals' as never);
+                setSession({
+                  accessToken: result.accessToken,
+                  activeFarmId: result.user.activeFarmId,
+                });
+                router.replace('/');
               })
-              .catch(() => setError(t('auth.failed')));
+              .catch(() => setError(t('auth.failed')))
+              .finally(() => setSubmitting(false));
           }}
-        >
-          <Text style={styles.buttonText}>{t('auth.submit')}</Text>
-        </Pressable>
-      </View>
-    </SafeAreaView>
+        />
+        <Link href={'/register' as never}>
+          <Body>{t('auth.needAccount')}</Body>
+        </Link>
+        <Link href={'/forgot-password' as never}>
+          <Body>{t('auth.forgotTitle')}</Body>
+        </Link>
+      </Screen>
+    </KeyboardAvoidingView>
   );
 }
-
-const styles = StyleSheet.create({
-  safeArea: { flex: 1, backgroundColor: '#f8fafc' },
-  content: { padding: 20, gap: 12 },
-  title: { fontSize: 28, fontWeight: '700', color: '#0f172a' },
-  input: {
-    borderWidth: 1,
-    borderColor: '#cbd5e1',
-    borderRadius: 12,
-    padding: 12,
-    backgroundColor: '#ffffff',
-  },
-  button: {
-    backgroundColor: '#14532d',
-    borderRadius: 12,
-    paddingVertical: 12,
-    alignItems: 'center',
-  },
-  buttonText: { color: '#ffffff', fontWeight: '600' },
-  error: { color: '#b91c1c' },
-});

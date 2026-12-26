@@ -46,6 +46,26 @@ export default function MilkDashboardScreen() {
             <Text style={styles.buttonText}>{t('nav.milkQuality')}</Text>
           </Pressable>
         </Link>
+        <Link href={'/milk/lactations' as never} asChild>
+          <Pressable style={styles.button}>
+            <Text style={styles.buttonText}>{t('nav.lactations')}</Text>
+          </Pressable>
+        </Link>
+        <Link href={'/milk/sessions' as never} asChild>
+          <Pressable style={styles.button}>
+            <Text style={styles.buttonText}>{t('nav.milkSessions')}</Text>
+          </Pressable>
+        </Link>
+        <Link href={'/milk/discard' as never} asChild>
+          <Pressable style={styles.button}>
+            <Text style={styles.buttonText}>{t('nav.milkDiscard')}</Text>
+          </Pressable>
+        </Link>
+        <Link href={'/milk/sales' as never} asChild>
+          <Pressable style={styles.button}>
+            <Text style={styles.buttonText}>{t('nav.milkSales')}</Text>
+          </Pressable>
+        </Link>
       </ScrollView>
     </SafeAreaView>
   );

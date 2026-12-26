@@ -3,15 +3,48 @@ import { create } from 'zustand';
 interface SessionState {
   accessToken: string | null;
   activeFarmId: string | null;
-  setSession: (accessToken: string, activeFarmId?: string | null) => void;
+  tenantId: string | null;
+  permissions: string[];
+  hydrated: boolean;
+  setSession: (input: {
+    accessToken: string;
+    activeFarmId?: string | null;
+    tenantId?: string | null;
+    permissions?: string[];
+  }) => void;
   setActiveFarmId: (farmId: string | null) => void;
+  setFarmContext: (input: { activeFarmId: string | null; tenantId: string | null }) => void;
+  setPermissions: (permissions: string[]) => void;
+  setHydrated: (hydrated: boolean) => void;
   clear: () => void;
 }
 
 export const useSessionStore = create<SessionState>((set) => ({
   accessToken: null,
   activeFarmId: null,
-  setSession: (accessToken, activeFarmId = null) => set({ accessToken, activeFarmId }),
+  tenantId: null,
+  permissions: [],
+  hydrated: false,
+  setSession: (input) =>
+    set({
+      accessToken: input.accessToken,
+      activeFarmId: input.activeFarmId ?? null,
+      tenantId: input.tenantId ?? null,
+      permissions: input.permissions ?? [],
+    }),
   setActiveFarmId: (activeFarmId) => set({ activeFarmId }),
-  clear: () => set({ accessToken: null, activeFarmId: null }),
+  setFarmContext: (input) => set(input),
+  setPermissions: (permissions) => set({ permissions }),
+  setHydrated: (hydrated) => set({ hydrated }),
+  clear: () =>
+    set({
+      accessToken: null,
+      activeFarmId: null,
+      tenantId: null,
+      permissions: [],
+    }),
 }));
+
+export function canShowAction(permission: string, permissions: string[]): boolean {
+  return permissions.length === 0 || permissions.includes(permission);
+}

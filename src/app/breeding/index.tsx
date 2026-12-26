@@ -37,6 +37,11 @@ export default function BreedingDashboardScreen() {
             <Text style={styles.buttonText}>{t('nav.breedingEvents')}</Text>
           </Pressable>
         </Link>
+        <Link href={'/breeding/follow-ups' as never} asChild>
+          <Pressable style={styles.button}>
+            <Text style={styles.buttonText}>{t('nav.reproductiveFollowUps')}</Text>
+          </Pressable>
+        </Link>
         <Link href={'/calving' as never} asChild>
           <Pressable style={styles.button}>
             <Text style={styles.buttonText}>{t('nav.calvingDashboard')}</Text>

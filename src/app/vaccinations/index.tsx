@@ -35,6 +35,16 @@ export default function VaccinationDashboardScreen() {
         <Text>
           {t('vaccination.overdue')}: {dashboard.data?.overdue ?? 0}
         </Text>
+        <Link href={'/vaccinations/catalog' as never} asChild>
+          <Pressable style={styles.button}>
+            <Text style={styles.buttonText}>{t('nav.vaccines')}</Text>
+          </Pressable>
+        </Link>
+        <Link href={'/vaccinations/schedules' as never} asChild>
+          <Pressable style={styles.button}>
+            <Text style={styles.buttonText}>{t('nav.vaccinationSchedules')}</Text>
+          </Pressable>
+        </Link>
         <Link href={'/vaccinations/plan' as never} asChild>
           <Pressable style={styles.button}>
             <Text style={styles.buttonText}>{t('nav.planVaccination')}</Text>

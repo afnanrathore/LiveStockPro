@@ -2,61 +2,85 @@ import { reminderSnoozeSchema } from '@livestockpro/validation';
 import { useQuery } from '@tanstack/react-query';
 import { useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, TextInput } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { Alert } from 'react-native';
 
 import type { Reminder } from '@livestockpro/shared-types';
 
+import { Body, ErrorState, Field, LoadingState, PrimaryButton, Screen, Title } from '@/components/ui';
 import { apiClient } from '@/lib/api';
 import { useLocaleStore } from '@/stores/locale-store';
+import { canShowAction, useSessionStore } from '@/stores/session-store';
 
 export default function ReminderDetailsScreen() {
   const t = useLocaleStore((state) => state.t);
+  const permissions = useSessionStore((state) => state.permissions);
   const { id } = useLocalSearchParams<{ id: string }>();
   const [snoozeDate, setSnoozeDate] = useState('');
+  const [error, setError] = useState<string | null>(null);
   const query = useQuery({
     queryKey: ['mobile-reminder', id],
     enabled: Boolean(id),
     queryFn: () => apiClient.get<Reminder>(`/api/v1/reminders/${id}`),
   });
 
+  if (query.isPending) {
+    return (
+      <Screen>
+        <LoadingState label={t('reminders.loading')} />
+      </Screen>
+    );
+  }
+
   return (
-    <SafeAreaView style={styles.safeArea}>
-      <ScrollView contentContainerStyle={styles.content}>
-        <Text style={styles.title}>{query.data?.title ?? t('reminders.detailsTitle')}</Text>
-        <Text>
-          {query.data?.status} · {query.data?.dueAt}
-        </Text>
-        {query.data?.isEstimate ? <Text>{t('reminders.estimateNotice')}</Text> : null}
-        <Pressable
-          style={styles.button}
+    <Screen>
+      <Title>{query.data?.title ?? t('reminders.detailsTitle')}</Title>
+      <Body>
+        {query.data?.status} · {query.data?.dueAt}
+      </Body>
+      {query.data?.isEstimate ? <Body>{t('reminders.estimateNotice')}</Body> : null}
+      {error ? <ErrorState label={error} /> : null}
+      {canShowAction('reminders.complete', permissions) ? (
+        <PrimaryButton
+          label={t('reminders.complete')}
           onPress={() => {
-            void apiClient.post(`/api/v1/reminders/${id}/complete`, {}).then(() => query.refetch());
+            void apiClient.post(`/api/v1/reminders/${id}/complete`, {}).then(() => query.refetch()).catch(() => setError(t('errors.generic')));
           }}
-        >
-          <Text style={styles.buttonText}>{t('reminders.complete')}</Text>
-        </Pressable>
-        <TextInput value={snoozeDate} onChangeText={setSnoozeDate} placeholder="YYYY-MM-DD" style={styles.input} />
-        <Pressable
-          style={styles.button}
+        />
+      ) : null}
+      <Field label={t('reminders.snooze')} value={snoozeDate} onChangeText={setSnoozeDate} placeholder="YYYY-MM-DD" />
+      <PrimaryButton
+        label={t('reminders.snooze')}
+        onPress={() => {
+          const parsed = reminderSnoozeSchema.safeParse({ snoozedUntil: snoozeDate });
+          if (!parsed.success) {
+            setError(t('reminders.validationFailed'));
+            return;
+          }
+          void apiClient.post(`/api/v1/reminders/${id}/snooze`, parsed.data).then(() => query.refetch()).catch(() => setError(t('errors.generic')));
+        }}
+      />
+      {canShowAction('reminders.cancel', permissions) ? (
+        <PrimaryButton
+          label={t('reminders.cancel')}
           onPress={() => {
-            const parsed = reminderSnoozeSchema.safeParse({ snoozedUntil: snoozeDate });
-            if (!parsed.success) return;
-            void apiClient.post(`/api/v1/reminders/${id}/snooze`, parsed.data).then(() => query.refetch());
+            Alert.alert(t('reminders.cancel'), t('reminders.cancelConfirm'), [
+              { text: t('animals.cancel'), style: 'cancel' },
+              {
+                text: t('reminders.cancel'),
+                onPress: () => {
+                  void apiClient.post(`/api/v1/reminders/${id}/cancel`, {}).then(() => query.refetch());
+                },
+              },
+            ]);
           }}
-        >
-          <Text style={styles.buttonText}>{t('reminders.snooze')}</Text>
-        </Pressable>
-      </ScrollView>
-    </SafeAreaView>
+        />
+      ) : null}
+      <PrimaryButton
+        label={t('reminders.reopen')}
+        onPress={() => {
+          void apiClient.post(`/api/v1/reminders/${id}/reopen`, {}).then(() => query.refetch()).catch(() => setError(t('errors.generic')));
+        }}
+      />
+    </Screen>
   );
 }
-
-const styles = StyleSheet.create({
-  safeArea: { flex: 1, backgroundColor: '#f8fafc' },
-  content: { padding: 20, gap: 12 },
-  title: { fontSize: 28, fontWeight: '700' },
-  input: { borderWidth: 1, borderColor: '#cbd5e1', borderRadius: 12, padding: 12, backgroundColor: '#ffffff' },
-  button: { backgroundColor: '#14532d', borderRadius: 12, paddingVertical: 12, alignItems: 'center' },
-  buttonText: { color: '#ffffff', fontWeight: '600' },
-});
